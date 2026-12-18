@@ -11,92 +11,115 @@
       --espresso: #1c120d;
       --gold: #c8a25a;
       --crimson: #7d1d24;
-      --logo-h: 130px;
+      --logo-scale: 1.5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); }
 
+    /* İnce ve sabit üst bar (logo büyüse de şişmez) */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: #f6f1ea; border-bottom: 1px solid rgba(36,25,20,.12);
-      padding: 14px 24px;
+      background: #f6f1ea;
+      border-bottom: 1px solid rgba(36,25,20,.12);
+      padding: 8px 20px;
     }
     .nav-wrap {
       max-width: 1240px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      height: 58px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
     }
-    .brand-link { grid-column: 2; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .brand-link img { height: var(--logo-h); width: auto; max-width: 340px; object-fit: contain; display: block; }
-    .nav-right { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .brand-link {
+      grid-column: 2; display: inline-flex; align-items: center; justify-content: center;
+      height: 58px; overflow: visible; text-decoration: none;
+    }
+    .brand-link img {
+      height: 54px; width: auto; max-width: 280px; object-fit: contain; display: block;
+      transform: scale(var(--logo-scale)); transform-origin: center center;
+    }
+    .nav-right { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; }
     .lang-switch {
       display: inline-flex; border: 1px solid rgba(36,25,20,.25); border-radius: 999px; overflow: hidden;
       font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
     }
-    .lang-switch button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+    .lang-switch button { border: 0; background: transparent; padding: 5px 11px; cursor: pointer; color: var(--ink); }
     .lang-switch button.active { background: var(--crimson); color: #fff; }
     .menu-row {
-      max-width: 1240px; margin: 12px auto 0;
-      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
-      font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+      max-width: 1240px; margin: 4px auto 0;
+      display: flex; justify-content: center; gap: 26px; flex-wrap: wrap;
+      font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
     }
-    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 4px; }
+    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 3px; }
     .menu-row a.active { border-bottom: 2px solid var(--gold); font-weight: 700; }
 
-    .hidden-ui { display: none !important; }
-
-    .hero { position: relative; min-height: 540px; background: var(--espresso); color: #fff; overflow: hidden; }
-    .slide { display: none; position: relative; min-height: 540px; width: 100%; }
-    .slide.active { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 32px; padding: 48px 64px; }
-    .slide-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; z-index: 0; }
-    .slide-copy { position: relative; z-index: 2; max-width: 560px; }
-    .eyebrow { color: var(--gold); font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; }
-    .slide h1 { font-size: clamp(32px, 4.8vw, 54px); line-height: 1.06; margin-bottom: 16px; }
-    .slide p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.88); margin-bottom: 22px; }
-    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; font-family: system-ui, sans-serif; font-size: 12px; }
-    .pills span { border: 1px solid rgba(200,162,90,.55); padding: 7px 14px; border-radius: 999px; color: #f3e5c8; }
-    .cta { display: inline-block; background: var(--crimson); color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: .12em; }
-    .slide-media { position: relative; z-index: 2; display: flex; justify-content: center; }
-    .slide-media img { max-height: 420px; width: 100%; max-width: 560px; object-fit: contain; border-radius: 14px; background: rgba(255,255,255,.04); }
+    /* Yazısız, sadece görsel slayt alanı */
+    .hero {
+      position: relative; width: 100%;
+      background: var(--espresso);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 420px;
+    }
+    .slide { display: none; width: 100%; }
+    .slide.active { display: block; }
+    .slide img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: cover;
+      display: block;
+    }
     .arrow {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
-      width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
-      background: rgba(20,12,9,.65); color: #fff; font-size: 22px; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.45);
+      background: rgba(20,12,9,.58); color: #fff; font-size: 24px; cursor: pointer;
     }
     .arrow.prev { left: 16px; }
     .arrow.next { right: 16px; }
     .dots {
-      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5;
-      display: flex; align-items: center; gap: 8px; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .18em;
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(20,12,9,.45); padding: 6px 12px; border-radius: 999px;
     }
-    .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: rgba(255,255,255,.35); cursor: pointer; }
-    .dot.active { width: 26px; background: var(--gold); }
+    .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
+    .dot.active { width: 24px; background: var(--gold); }
 
-    .section { max-width: 1200px; margin: 0 auto; padding: 56px 24px; }
+    /* Alt bölümler */
+    .section { max-width: 1200px; margin: 0 auto; padding: 52px 24px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .card { background: #fff; border: 1px solid rgba(36,25,20,.12); border-radius: 14px; padding: 20px; }
     .card img { width: 100%; height: 240px; object-fit: contain; background: #f6f1ea; border-radius: 10px; margin-bottom: 14px; }
 
+    /* Modallar */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.68);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 780px; max-height: 90vh; overflow: auto; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; }
-    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0; }
+    .modal { width: 100%; max-width: 820px; max-height: 90vh; overflow: auto; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0; }
     .drop-box {
-      border: 1.5px dashed rgba(36,25,20,.3); border-radius: 12px; padding: 14px; text-align: center;
+      position: relative; border: 1.5px dashed rgba(36,25,20,.3); border-radius: 12px; padding: 12px; text-align: center;
       font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; background: #faf7f2;
     }
-    .drop-box img { width: 100%; height: 96px; object-fit: contain; margin-top: 8px; }
+    .drop-box img { width: 100%; height: 90px; object-fit: contain; margin-top: 8px; border-radius: 6px; background: #fff; }
+    .del-slide {
+      position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 999px;
+      border: 0; background: #9e1b24; color: #fff; font-size: 14px; line-height: 24px; cursor: pointer;
+    }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
     input[type="text"], input[type="password"] { padding: 10px 12px; border: 1px solid rgba(36,25,20,.25); border-radius: 8px; font-size: 14px; }
     .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(36,25,20,.2); background: #fff; color: var(--ink); font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; }
     .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
     .status-msg { font-family: system-ui, sans-serif; font-size: 13px; margin-top: 10px; color: var(--crimson); min-height: 18px; }
+    .subhead { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-top: 18px; color: #5c4b40; }
 
-    @media (max-width: 820px) {
-      .slide.active { grid-template-columns: 1fr; padding: 36px 24px 64px; }
-      .menu-row { gap: 14px; }
+    @media (max-width: 720px) {
+      .nav-wrap { height: 50px; }
+      .brand-link { height: 50px; }
+      .brand-link img { height: 46px; }
+      .menu-row { gap: 14px; font-size: 10px; }
+      .hero { min-height: 220px; }
     }
   </style>
 </head>
@@ -123,69 +146,34 @@
   </header>
 
   <section id="top" class="hero">
-    <button class="arrow prev" id="prevSlide" type="button">&lsaquo;</button>
-    <button class="arrow next" id="nextSlide" type="button">&rsaquo;</button>
-
-    <article class="slide active" data-index="0">
-      <img class="slide-bg" data-slot="slide1" src="slide1.jpg" alt="" />
-      <div class="slide-copy">
-        <div class="eyebrow" data-i18n="s1Eyebrow">01 / BRAND VISION &amp; PURITY</div>
-        <h1 data-i18n="s1Title">PURITY AT THE CORE OF FELINE CARE</h1>
-        <p data-i18n="s1Desc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p>
-        <div class="pills">
-          <span data-i18n="pillPurity">&ge; 99% PURITY</span>
-          <span data-i18n="pillNonMed">NOT A MEDICINAL PRODUCT</span>
-        </div>
-        <a class="cta" href="#products" data-i18n="ctaDiscover">DISCOVER LOTUS &rarr;</a>
-      </div>
-      <div class="slide-media"><img data-slot="slide1" src="slide1.jpg" alt="LOTUS Slide 1" /></div>
-    </article>
-
-    <article class="slide" data-index="1">
-      <img class="slide-bg" data-slot="slide2" src="slide2.jpg" alt="" />
-      <div class="slide-copy">
-        <div class="eyebrow" data-i18n="s2Eyebrow">02 / FORMATS &amp; DAILY USE</div>
-        <h1 data-i18n="s2Title">TABLETS OR 6 ML VIAL</h1>
-        <p data-i18n="s2Desc">Two tailored formats designed for consistent daily feline care routines.</p>
-        <div class="pills"><span>45 TABLETS &middot; 35 MG</span><span>6 ML &middot; 20 MG VIAL</span></div>
-        <a class="cta" href="#products" data-i18n="ctaCompare">COMPARE FORMATS &rarr;</a>
-      </div>
-      <div class="slide-media"><img data-slot="slide2" src="slide2.jpg" alt="LOTUS Slide 2" /></div>
-    </article>
-
-    <article class="slide" data-index="2">
-      <img class="slide-bg" data-slot="slide3" src="slide3.jpg" alt="" />
-      <div class="slide-copy">
-        <div class="eyebrow" data-i18n="s3Eyebrow">03 / QUALITY &amp; TRANSPARENCY</div>
-        <h1 data-i18n="s3Title">VERIFIED BATCH STANDARDS</h1>
-        <p data-i18n="s3Desc">Documented purity checks and clean packaging across every production run.</p>
-        <div class="pills"><span data-i18n="pillPurity">&ge; 99% PURITY</span><span data-i18n="pillBatch">BATCH VERIFIED</span></div>
-        <a class="cta" href="#quality" data-i18n="ctaQuality">QUALITY STANDARDS &rarr;</a>
-      </div>
-      <div class="slide-media"><img data-slot="slide3" src="slide3.jpg" alt="LOTUS Slide 3" /></div>
-    </article>
-
-    <div class="dots">
-      <button class="dot active" data-go="0" type="button"></button>
-      <button class="dot" data-go="1" type="button"></button>
-      <button class="dot" data-go="2" type="button"></button>
-      <span id="slideCounter">SLIDE 01 / 03</span>
-    </div>
+    <button class="arrow prev" id="prevSlide" type="button" aria-label="Önceki">&lsaquo;</button>
+    <div id="slidesContainer" style="width:100%;"></div>
+    <button class="arrow next" id="nextSlide" type="button" aria-label="Sonraki">&rsaquo;</button>
+    <div id="dotsContainer" class="dots"></div>
   </section>
 
   <section id="products" class="section">
     <div class="grid-2">
-      <div class="card"><img data-slot="product1" src="slide1.jpg" alt="45 Tablets" /><h3>LOTUS 45 Tablets</h3><p data-i18n="p1Desc">35 mg per tablet &middot; Non-medicinal feline wellness supplement.</p></div>
-      <div class="card"><img data-slot="product2" src="slide2.jpg" alt="6 ml Vial" /><h3>LOTUS 6 ml / 20 mg Vial</h3><p data-i18n="p2Desc">Precision liquid format for daily veterinary support routines.</p></div>
+      <div class="card">
+        <img id="prod1Img" src="slide1.jpg" alt="45 Tablets" />
+        <h3>LOTUS 45 Tablets</h3>
+        <p data-i18n="p1Desc">35 mg per tablet &middot; Non-medicinal feline wellness supplement.</p>
+      </div>
+      <div class="card">
+        <img id="prod2Img" src="slide2.jpg" alt="6 ml Vial" />
+        <h3>LOTUS 6 ml / 20 mg Vial</h3>
+        <p data-i18n="p2Desc">Precision liquid format for daily veterinary support routines.</p>
+      </div>
     </div>
   </section>
 
-  <section id="quality" class="section"><div class="card"><h2 data-i18n="navQuality">QUALITY</h2><p style="margin-top:8px;" data-i18n="s3Desc">Documented purity checks and clean packaging across every production run.</p></div></section>
-  <section id="research" class="section"><div class="card"><h2 data-i18n="navResearch">RESEARCH</h2><p style="margin-top:8px;" data-i18n="s1Desc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p></div></section>
+  <section id="quality" class="section"><div class="card"><h2 data-i18n="navQuality">QUALITY</h2><p style="margin-top:8px;" data-i18n="qDesc">Documented purity checks and clean packaging across every production run.</p></div></section>
+  <section id="research" class="section"><div class="card"><h2 data-i18n="navResearch">RESEARCH</h2><p style="margin-top:8px;" data-i18n="rDesc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p></div></section>
   <footer id="contact" class="section"><div class="card"><h2 data-i18n="navContact">CONTACT</h2><p style="margin-top:8px;">lotus.dw2yh6grd5.workers.dev</p></div></footer>
 
+  <!-- Giriş -->
   <div id="loginModal" class="modal-backdrop">
-    <div class="modal" style="max-width:420px;">
+    <div class="modal" style="max-width:400px;">
       <h2>Giriş</h2>
       <div class="row">
         <input id="loginUser" type="text" placeholder="Kullanıcı adı" style="width:100%;" />
@@ -199,23 +187,30 @@
     </div>
   </div>
 
+  <!-- Yönetim Paneli -->
   <div id="studioModal" class="modal-backdrop">
     <div class="modal">
       <h2>Görsel ve Logo Yönetimi</h2>
       <div class="row">
-        <label for="logoSizeRange" style="font-family:system-ui,sans-serif;font-size:13px;">
-          Logo Yüksekliği: <strong id="logoSizeLabel">130px</strong>
+        <label for="logoScaleRange" style="font-family:system-ui,sans-serif;font-size:13px;">
+          Logo Büyütme: <strong id="logoScaleLabel">1.5x</strong>
         </label>
-        <input id="logoSizeRange" type="range" min="70" max="220" value="130" style="flex:1;min-width:180px;" />
+        <input id="logoScaleRange" type="range" min="0.8" max="2.6" step="0.05" value="1.5" style="flex:1;min-width:180px;" />
       </div>
+
+      <div class="subhead">Logo ve Ürün Görselleri</div>
       <div class="modal-grid">
-        <label class="drop-box" data-target="logo">Logo<input type="file" accept="image/*" hidden /><img data-preview="logo" src="logo.PNG" alt="" /></label>
-        <label class="drop-box" data-target="slide1">Slayt 1<input type="file" accept="image/*" hidden /><img data-preview="slide1" src="slide1.jpg" alt="" /></label>
-        <label class="drop-box" data-target="slide2">Slayt 2<input type="file" accept="image/*" hidden /><img data-preview="slide2" src="slide2.jpg" alt="" /></label>
-        <label class="drop-box" data-target="slide3">Slayt 3<input type="file" accept="image/*" hidden /><img data-preview="slide3" src="slide3.jpg" alt="" /></label>
-        <label class="drop-box" data-target="product1">Ürün 1<input type="file" accept="image/*" hidden /><img data-preview="product1" src="slide1.jpg" alt="" /></label>
-        <label class="drop-box" data-target="product2">Ürün 2<input type="file" accept="image/*" hidden /><img data-preview="product2" src="slide2.jpg" alt="" /></label>
+        <label class="drop-box">Logo<input id="inputLogo" type="file" accept="image/*" hidden /><img id="prevLogo" src="logo.PNG" alt="" /></label>
+        <label class="drop-box">Ürün 1<input id="inputProd1" type="file" accept="image/*" hidden /><img id="prevProd1" src="slide1.jpg" alt="" /></label>
+        <label class="drop-box">Ürün 2<input id="inputProd2" type="file" accept="image/*" hidden /><img id="prevProd2" src="slide2.jpg" alt="" /></label>
       </div>
+
+      <div class="row" style="justify-content:space-between; margin-top:18px;">
+        <div class="subhead" style="margin:0;">Slayt Görselleri (Sınırsız)</div>
+        <button id="addSlideBtn" class="btn primary" type="button">+ Yeni Slayt Ekle</button>
+      </div>
+      <div id="slidesEditorGrid" class="modal-grid"></div>
+
       <p id="studioMsg" class="status-msg"></p>
       <div class="row">
         <button id="resetMediaBtn" class="btn" type="button">Varsayılana Dön</button>
@@ -227,88 +222,132 @@
 
   <script>
     const I18N = {
-      en: { navProducts:"PRODUCTS", navQuality:"QUALITY", navHome:"HOME", navResearch:"RESEARCH", navContact:"CONTACT", s1Eyebrow:"01 / BRAND VISION & PURITY", s1Title:"PURITY AT THE CORE OF FELINE CARE", s1Desc:"Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement.", s2Eyebrow:"02 / FORMATS & DAILY USE", s2Title:"TABLETS OR 6 ML VIAL", s2Desc:"Two tailored formats designed for consistent daily feline care routines.", s3Eyebrow:"03 / QUALITY & TRANSPARENCY", s3Title:"VERIFIED BATCH STANDARDS", s3Desc:"Documented purity checks and clean packaging across every production run.", pillPurity:"≥ 99% PURITY", pillNonMed:"NOT A MEDICINAL PRODUCT", pillBatch:"BATCH VERIFIED", ctaDiscover:"DISCOVER LOTUS →", ctaCompare:"COMPARE FORMATS →", ctaQuality:"QUALITY STANDARDS →", p1Desc:"35 mg per tablet · Non-medicinal feline wellness supplement.", p2Desc:"Precision liquid format for daily veterinary support routines." },
-      tr: { navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM", s1Eyebrow:"01 / MARKA VİZYONU VE SAFLIK", s1Title:"KEDİ BAKIMININ MERKEZİNDE SAFLIK", s1Desc:"Kedi sağlığı için ≥ %99 saflıkta formüle edilmiş, tıbbi ürün olmayan veteriner takviyesi.", s2Eyebrow:"02 / FORMLAR VE GÜNLÜK KULLANIM", s2Title:"TABLET VEYA 6 ML FLAKON", s2Desc:"Düzenli günlük bakım rutinleri için iki özel form.", s3Eyebrow:"03 / KALİTE VE ŞEFFAFLIK", s3Title:"DOĞRULANMIŞ SERİ STANDARTLARI", s3Desc:"Her üretim serisinde kayıtlı saflık kontrolleri ve temiz ambalaj.", pillPurity:"≥ %99 SAFLIK", pillNonMed:"TIBBİ ÜRÜN DEĞİLDİR", pillBatch:"SERİ DOĞRULAMALI", ctaDiscover:"LOTUS'U KEŞFET →", ctaCompare:"FORMLARI KARŞILAŞTIR →", ctaQuality:"KALİTE STANDARTLARI →", p1Desc:"Tablet başına 35 mg · Tıbbi ürün olmayan kedi destek takviyesi.", p2Desc:"Günlük veteriner destek rutinleri için hassas sıvı form." }
+      en: { navProducts:"PRODUCTS", navQuality:"QUALITY", navHome:"HOME", navResearch:"RESEARCH", navContact:"CONTACT", p1Desc:"35 mg per tablet · Non-medicinal feline wellness supplement.", p2Desc:"Precision liquid format for daily veterinary support routines.", qDesc:"Documented purity checks and clean packaging across every production run.", rDesc:"Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement." },
+      tr: { navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM", p1Desc:"Tablet başına 35 mg · Tıbbi ürün olmayan kedi destek takviyesi.", p2Desc:"Günlük veteriner destek rutinleri için hassas sıvı form.", qDesc:"Her üretim serisinde kayıtlı saflık kontrolleri ve temiz ambalaj.", rDesc:"Kedi sağlığı için ≥ %99 saflıkta formüle edilmiş, tıbbi ürün olmayan veteriner takviyesi." }
     };
 
-    const STORAGE_KEY = "lotus_media_v3";
+    const STORAGE_KEY = "lotus_media_v4";
     const AUTH_KEY = "lotus_auth_v1";
-    const defaults = { logo:"logo.PNG", slide1:"slide1.jpg", slide2:"slide2.jpg", slide3:"slide3.jpg", product1:"slide1.jpg", product2:"slide2.jpg", logoHeight:130 };
-    let state = (() => { try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { return { ...defaults }; } })();
+    const defaults = {
+      logo: "logo.PNG",
+      product1: "slide1.jpg",
+      product2: "slide2.jpg",
+      slides: ["slide1.jpg", "slide2.jpg", "slide3.jpg"],
+      logoScale: 1.5
+    };
+
+    let state = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return { ...defaults, ...saved, slides: Array.isArray(saved.slides) && saved.slides.length ? saved.slides : [...defaults.slides] };
+      } catch {
+        return { ...defaults, slides: [...defaults.slides] };
+      }
+    })();
+
+    let currentSlide = 0;
 
     function saveState(msg) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         document.getElementById("studioMsg").textContent = msg || "Kaydedildi.";
       } catch {
-        document.getElementById("studioMsg").textContent = "Görsel boyutu tarayıcı hafızasını aştı; daha küçük bir görsel seçin.";
+        document.getElementById("studioMsg").textContent = "Tarayıcı hafızası doldu. Daha küçük görseller yükleyin.";
       }
     }
 
-    function applyMedia() {
-      document.documentElement.style.setProperty("--logo-h", state.logoHeight + "px");
-      document.getElementById("logoSizeRange").value = state.logoHeight;
-      document.getElementById("logoSizeLabel").textContent = state.logoHeight + "px";
-      document.getElementById("siteLogo").src = state.logo;
-      document.querySelectorAll("[data-slot],[data-preview]").forEach((el) => {
-        const key = el.getAttribute("data-slot") || el.getAttribute("data-preview");
-        if (state[key]) el.src = state[key];
+    function renderSlides() {
+      const container = document.getElementById("slidesContainer");
+      const dots = document.getElementById("dotsContainer");
+      container.innerHTML = "";
+      dots.innerHTML = "";
+
+      if (currentSlide >= state.slides.length) currentSlide = 0;
+      if (currentSlide < 0) currentSlide = state.slides.length - 1;
+
+      state.slides.forEach((src, i) => {
+        const slide = document.createElement("div");
+        slide.className = "slide" + (i === currentSlide ? " active" : "");
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "LOTUS Slayt " + (i + 1);
+        slide.appendChild(img);
+        container.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (i === currentSlide ? " active" : "");
+        dot.onclick = () => { currentSlide = i; renderSlides(); };
+        dots.appendChild(dot);
       });
     }
 
-    document.querySelectorAll("img").forEach((img) => {
-      img.addEventListener("error", () => { img.style.opacity = "0.25"; });
-      img.addEventListener("load", () => { img.style.opacity = "1"; });
-    });
+    function renderSlidesEditor() {
+      const grid = document.getElementById("slidesEditorGrid");
+      grid.innerHTML = "";
+      state.slides.forEach((src, i) => {
+        const box = document.createElement("label");
+        box.className = "drop-box";
+        box.textContent = "Slayt " + (i + 1);
 
-    function setLang(lang) {
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      document.getElementById("btnTr").classList.toggle("active", lang === "tr");
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = "image/*";
+        input.hidden = true;
+        input.onchange = () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          compressImage(file, 1280, (dataUrl) => {
+            state.slides[i] = dataUrl;
+            currentSlide = i;
+            applyAll();
+            saveState(`Slayt ${i + 1} güncellendi.`);
+          });
+        };
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "";
+
+        box.appendChild(input);
+        box.appendChild(img);
+
+        if (state.slides.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-slide";
+          del.textContent = "×";
+          del.title = "Slaytı sil";
+          del.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            state.slides.splice(i, 1);
+            if (currentSlide >= state.slides.length) currentSlide = state.slides.length - 1;
+            applyAll();
+            saveState("Slayt silindi.");
+          };
+          box.appendChild(del);
+        }
+
+        grid.appendChild(box);
+      });
     }
 
-    let currentSlide = 0;
-    const slides = [...document.querySelectorAll(".slide")];
-    const dots = [...document.querySelectorAll(".dot")];
-    function showSlide(idx) {
-      currentSlide = (idx + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
-      document.getElementById("slideCounter").textContent = `SLIDE 0${currentSlide + 1} / 03`;
+    function applyAll() {
+      document.documentElement.style.setProperty("--logo-scale", state.logoScale);
+      document.getElementById("logoScaleRange").value = state.logoScale;
+      document.getElementById("logoScaleLabel").textContent = Number(state.logoScale).toFixed(2) + "x";
+
+      document.getElementById("siteLogo").src = state.logo;
+      document.getElementById("prevLogo").src = state.logo;
+      document.getElementById("prod1Img").src = state.product1;
+      document.getElementById("prevProd1").src = state.product1;
+      document.getElementById("prod2Img").src = state.product2;
+      document.getElementById("prevProd2").src = state.product2;
+
+      renderSlides();
+      renderSlidesEditor();
     }
-    document.getElementById("prevSlide").onclick = () => showSlide(currentSlide - 1);
-    document.getElementById("nextSlide").onclick = () => showSlide(currentSlide + 1);
-    dots.forEach((d) => d.onclick = () => showSlide(Number(d.dataset.go)));
-
-    const loginModal = document.getElementById("loginModal");
-    const studioModal = document.getElementById("studioModal");
-    function openEntry() {
-      if (sessionStorage.getItem(AUTH_KEY) === "1") studioModal.classList.add("open");
-      else loginModal.classList.add("open");
-    }
-    if (location.hash === "#admin") openEntry();
-    window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
-
-    document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
-    document.getElementById("studioClose").onclick = () => studioModal.classList.remove("open");
-    document.getElementById("loginSubmit").onclick = () => {
-      if (document.getElementById("loginUser").value.trim() === "admin" && document.getElementById("loginPass").value === "lotus2026") {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        document.getElementById("loginErr").textContent = "";
-        loginModal.classList.remove("open");
-        studioModal.classList.add("open");
-      } else {
-        document.getElementById("loginErr").textContent = "Bilgiler hatalı.";
-      }
-    };
-    document.getElementById("logoutBtn").onclick = () => { sessionStorage.removeItem(AUTH_KEY); studioModal.classList.remove("open"); };
-
-    document.getElementById("logoSizeRange").oninput = (e) => {
-      state.logoHeight = Number(e.target.value);
-      applyMedia();
-      saveState("Logo boyutu güncellendi.");
-    };
 
     function compressImage(file, maxSide, cb) {
       const reader = new FileReader();
@@ -321,37 +360,97 @@
           canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const isLogo = file.type === "image/png";
-          cb(isLogo ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.82));
+          const isPng = file.type === "image/png";
+          cb(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.8));
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
 
-    document.querySelectorAll(".drop-box input[type='file']").forEach((input) => {
-      input.onchange = () => {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        const target = input.closest(".drop-box").dataset.target;
-        compressImage(file, target === "logo" ? 500 : 1200, (dataUrl) => {
-          state[target] = dataUrl;
-          applyMedia();
-          saveState(`${target} yüklendi.`);
+    document.getElementById("prevSlide").onclick = () => { currentSlide--; renderSlides(); };
+    document.getElementById("nextSlide").onclick = () => { currentSlide++; renderSlides(); };
+
+    document.getElementById("inputLogo").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressImage(f, 500, (d) => { state.logo = d; applyAll(); saveState("Logo güncellendi."); });
+    };
+    document.getElementById("inputProd1").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressImage(f, 900, (d) => { state.product1 = d; applyAll(); saveState("Ürün 1 güncellendi."); });
+    };
+    document.getElementById("inputProd2").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      compressImage(f, 900, (d) => { state.product2 = d; applyAll(); saveState("Ürün 2 güncellendi."); });
+    };
+
+    document.getElementById("addSlideBtn").onclick = () => {
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = "image/*";
+      picker.onchange = () => {
+        const f = picker.files && picker.files[0];
+        if (!f) return;
+        compressImage(f, 1280, (d) => {
+          state.slides.push(d);
+          currentSlide = state.slides.length - 1;
+          applyAll();
+          saveState(`Yeni slayt eklendi (Toplam: ${state.slides.length}).`);
         });
       };
-    });
+      picker.click();
+    };
+
+    document.getElementById("logoScaleRange").oninput = (e) => {
+      state.logoScale = Number(e.target.value);
+      applyAll();
+      saveState("Logo ölçeği güncellendi.");
+    };
 
     document.getElementById("resetMediaBtn").onclick = () => {
       localStorage.removeItem(STORAGE_KEY);
-      state = { ...defaults };
-      applyMedia();
+      state = { ...defaults, slides: [...defaults.slides] };
+      currentSlide = 0;
+      applyAll();
       document.getElementById("studioMsg").textContent = "Varsayılana dönüldü.";
     };
 
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnTr").classList.toggle("active", lang === "tr");
+    }
     document.getElementById("btnEn").onclick = () => setLang("en");
     document.getElementById("btnTr").onclick = () => setLang("tr");
-    applyMedia();
+
+    // Gizli Admin girişi (#admin)
+    const loginModal = document.getElementById("loginModal");
+    const studioModal = document.getElementById("studioModal");
+    function openEntry() {
+      if (sessionStorage.getItem(AUTH_KEY) === "1") studioModal.classList.add("open");
+      else loginModal.classList.add("open");
+    }
+    if (location.hash === "#admin") openEntry();
+    window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
+    document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
+    document.getElementById("studioClose").onclick = () => studioModal.classList.remove("open");
+    document.getElementById("logoutBtn").onclick = () => { sessionStorage.removeItem(AUTH_KEY); studioModal.classList.remove("open"); };
+    document.getElementById("loginSubmit").onclick = () => {
+      if (document.getElementById("loginUser").value.trim() === "admin" && document.getElementById("loginPass").value === "lotus2026") {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("loginErr").textContent = "";
+        loginModal.classList.remove("open");
+        studioModal.classList.add("open");
+      } else {
+        document.getElementById("loginErr").textContent = "Bilgiler hatalı.";
+      }
+    };
+
+    applyAll();
   </script>
 </body>
 </html>

@@ -6,176 +6,215 @@
   <title>LOTUS FIP SUPPLEMENTS</title>
   <style>
     :root {
-      --bg: #faf7f2;
-      --ink: #241914;
-      --espresso: #1c120d;
-      --gold: #c8a25a;
-      --crimson: #7d1d24;
-      --logo-h: 82px;
+      --bg: #f7f3ec;
+      --surface: #fffdf9;
+      --ink: #211611;
+      --muted: #66564c;
+      --espresso: #170f0b;
+      --gold: #c69f56;
+      --crimson: #7a1c23;
+      --line: rgba(33,22,17,.12);
+      --logo-h: 58px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
 
-    /* Üst bar: Logo solda, menü ortada, EN/TR sağda */
+    /* İnce, lüks ve sabit üst bar */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: #f6f1ea;
-      border-bottom: 1px solid rgba(36,25,20,.12);
-      padding: 8px 24px;
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247,243,236,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
     .nav-wrap {
       max-width: 1320px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      min-height: 68px;
+      height: 74px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand-slot {
       position: relative;
-      display: inline-flex; align-items: center; flex-shrink: 0;
-      border-radius: 10px;
+      display: inline-flex; align-items: center; height: 60px; flex-shrink: 0;
     }
     .brand-slot img {
-      height: var(--logo-h);
-      width: auto;
-      max-width: 280px;
-      object-fit: contain;
-      display: block;
+      height: var(--logo-h); max-height: 64px; width: auto; max-width: 220px;
+      object-fit: contain; display: block;
     }
     .menu-row {
-      display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap;
-      font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 28px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
     }
-    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 3px; white-space: nowrap; }
-    .menu-row a.active { border-bottom: 2px solid var(--gold); font-weight: 700; }
+    .menu-row a {
+      color: var(--ink); text-decoration: none; padding: 6px 0;
+      border-bottom: 1.5px solid transparent; transition: .2s;
+    }
+    .menu-row a:hover, .menu-row a.active { border-bottom-color: var(--gold); color: var(--crimson); }
 
     .lang-switch {
-      display: inline-flex; border: 1px solid rgba(36,25,20,.25); border-radius: 999px; overflow: hidden; flex-shrink: 0;
-      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
+      display: inline-flex; border: 1px solid rgba(33,22,17,.22); border-radius: 999px;
+      padding: 2px; background: var(--surface); flex-shrink: 0;
+      font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700;
     }
-    .lang-switch button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink); }
-    .lang-switch button.active { background: var(--crimson); color: #fff; }
+    .lang-switch button {
+      border: 0; background: transparent; padding: 5px 11px; border-radius: 999px;
+      cursor: pointer; color: var(--ink);
+    }
+    .lang-switch button.active { background: var(--espresso); color: #f6e7c6; }
 
-    /* Sadece admin girişi sonrası görünen ince üst şerit */
+    /* Gizli Admin Şeridi */
     .admin-bar {
-      display: none;
-      background: #241914; color: #fff;
-      padding: 10px 24px;
-      font-family: system-ui, sans-serif; font-size: 13px;
+      display: none; background: var(--espresso); color: #f5ead4;
+      border-bottom: 1px solid rgba(198,159,86,.35);
+      padding: 9px 24px; font-family: system-ui, sans-serif; font-size: 12px;
     }
     body.is-admin .admin-bar { display: block; }
     .admin-bar-inner {
       max-width: 1320px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .admin-bar .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .admin-bar button {
-      padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3);
-      background: rgba(255,255,255,.1); color: #fff; font-size: 12px; cursor: pointer;
+    .admin-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-bar button, .admin-bar select {
+      padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(245,234,212,.28);
+      background: rgba(255,255,255,.08); color: #fff; font-size: 12px; cursor: pointer;
     }
+    .admin-bar select option { color: #170f0b; }
     .admin-bar button.primary { background: var(--crimson); border-color: var(--crimson); font-weight: 600; }
-    .admin-status { color: #f3e5c8; font-size: 12px; }
 
-    /* Admin modunda kutuların üstünde doğrudan tıklama/yükleme etiketi */
     .edit-overlay {
-      display: none;
-      position: absolute; inset: 0;
-      background: rgba(28,18,13,.45);
-      border: 2px dashed var(--gold);
-      color: #fff;
-      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .04em;
-      align-items: center; justify-content: center; text-align: center;
-      cursor: pointer; border-radius: inherit; z-index: 6; padding: 6px;
+      display: none; position: absolute; inset: 0; z-index: 8;
+      background: rgba(23,15,11,.55); border: 1.5px dashed var(--gold);
+      color: #fff; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      align-items: center; justify-content: center; cursor: pointer; border-radius: inherit;
     }
     body.is-admin .edit-overlay { display: flex; }
-    .edit-overlay.hero-btn {
-      inset: auto 18px 18px auto;
-      background: rgba(125,29,36,.92);
-      border: 1px solid rgba(255,255,255,.45);
-      padding: 10px 16px; border-radius: 999px;
-    }
-    .del-slide-inline {
-      display: none;
-      position: absolute; top: 18px; right: 18px; z-index: 7;
-      padding: 8px 14px; border-radius: 999px; border: 0;
-      background: #9e1b24; color: #fff; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    body.is-admin .del-slide-inline { display: inline-block; }
 
-    /* Slayt alanı (yazısız, sadece görsel) */
-    .hero {
-      position: relative; width: 100%;
-      background: var(--espresso);
-      overflow: hidden;
-      min-height: 360px;
+    /* Hero + Çakışmasız Dış Kontrol Barı */
+    .hero-shell {
+      max-width: 1320px; margin: 22px auto 0; padding: 0 24px;
     }
-    .slide { display: none; position: relative; width: 100%; }
+    .hero-frame {
+      position: relative; background: var(--espresso);
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(198,159,86,.28);
+      box-shadow: 0 24px 60px rgba(23,15,11,.14);
+    }
+    .slide { display: none; width: 100%; }
     .slide.active { display: block; }
     .slide img {
-      width: 100%;
-      height: auto;
-      max-height: 78vh;
-      object-fit: cover;
-      display: block;
+      width: 100%; aspect-ratio: 16 / 8; max-height: 70vh;
+      object-fit: cover; display: block;
     }
-    .arrow {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
-      width: 44px; height: 44px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.45);
-      background: rgba(20,12,9,.58); color: #fff; font-size: 24px; cursor: pointer;
-    }
-    .arrow.prev { left: 16px; }
-    .arrow.next { right: 16px; }
-    .dots {
-      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5;
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(20,12,9,.45); padding: 6px 12px; border-radius: 999px;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
-    .dot.active { width: 24px; background: var(--gold); }
 
-    /* Alt bölümler */
-    .section { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .card { background: #fff; border: 1px solid rgba(36,25,20,.12); border-radius: 14px; padding: 20px; }
+    /* Çift ok çakışmasını önlemek için kontrol barı görselin altında */
+    .hero-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 18px; background: #140d09; color: #f5ead4;
+      border-top: 1px solid rgba(198,159,86,.22);
+      font-family: system-ui, sans-serif; font-size: 12px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 10px; }
+    .ctrl-btn {
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid rgba(198,159,86,.45); background: transparent;
+      color: #f5ead4; font-size: 18px; cursor: pointer;
+    }
+    .ctrl-btn:hover { background: var(--crimson); border-color: var(--crimson); }
+    .dots { display: flex; align-items: center; gap: 7px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 999px; border: 0;
+      background: rgba(245,234,212,.3); cursor: pointer;
+    }
+    .dot.active { width: 24px; background: var(--gold); }
+    .slide-actions-admin { display: none; gap: 8px; }
+    body.is-admin .slide-actions-admin { display: flex; }
+
+    /* TR/EN Dil Bandı (resim içi İngilizce yazıya alternatif temiz şerit) */
+    .translation-strip {
+      max-width: 1320px; margin: 14px auto 0; padding: 0 24px;
+    }
+    .translation-card {
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+      border-radius: 12px; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .translation-card strong { font-size: 15px; letter-spacing: .04em; }
+    .translation-card span { color: var(--muted); font-size: 14px; }
+    body.hide-strip .translation-strip { display: none; }
+
+    /* Bölümler */
+    .section { max-width: 1320px; margin: 0 auto; padding: 56px 24px; }
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .sec-head .kicker {
+      font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--crimson); font-weight: 700;
+    }
+    .sec-head h2 { font-size: 28px; font-weight: 400; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px; box-shadow: 0 10px 30px rgba(23,15,11,.04);
+    }
     .img-slot {
-      position: relative; width: 100%; height: 240px;
-      background: #f6f1ea; border-radius: 10px; margin-bottom: 14px; overflow: hidden;
+      position: relative; height: 250px; border-radius: 12px;
+      background: #efe9de; overflow: hidden; margin-bottom: 16px;
     }
     .img-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .badge {
+      display: inline-block; font-family: system-ui, sans-serif; font-size: 10px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+      background: var(--espresso); padding: 5px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 21px; font-weight: 400; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
-    /* Sadece giriş ekranı modalı */
+    /* Giriş modalı */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.65);
+      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.65);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 390px; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; }
-    .modal h2 { margin-bottom: 12px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    input[type="text"], input[type="password"] { padding: 10px 12px; border: 1px solid rgba(36,25,20,.25); border-radius: 8px; font-size: 14px; width: 100%; }
-    .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(36,25,20,.2); background: #fff; color: var(--ink); font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; }
+    .modal { width: 100%; max-width: 390px; background: var(--surface); border-radius: 16px; padding: 24px; border: 1px solid var(--line); }
+    .modal input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; font-size: 14px; }
+    .row { display: flex; gap: 10px; margin-top: 14px; }
+    .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: system-ui, sans-serif; font-size: 13px; }
     .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 
-    @media (max-width: 860px) {
-      .nav-wrap { flex-wrap: wrap; justify-content: space-between; }
-      .menu-row { order: 3; width: 100%; gap: 14px; font-size: 11px; padding-top: 4px; }
-      .brand-slot img { height: calc(var(--logo-h) * 0.78); }
+    @media (max-width: 900px) {
+      .nav-wrap { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
+      .menu-row { order: 3; width: 100%; justify-content: center; gap: 14px; font-size: 10px; overflow-x: auto; }
+      .hero-shell, .translation-strip, .section { padding-left: 14px; padding-right: 14px; }
+      .slide img { aspect-ratio: 16 / 10; }
     }
   </style>
 </head>
 <body>
-  <!-- Gizli admin girişi sonrası açılan üst kontrol şeridi -->
   <div class="admin-bar">
     <div class="admin-bar-inner">
-      <div class="controls">
-        <label style="display:flex;align-items:center;gap:8px;">
-          Logo: <strong id="logoSizeLabel">82px</strong>
-          <input id="logoSizeRange" type="range" min="48" max="150" value="82" />
+      <div class="admin-controls">
+        <label style="display:flex;align-items:center;gap:6px;">
+          Logo: <strong id="logoSizeLabel">58px</strong>
+          <input id="logoSizeRange" type="range" min="40" max="64" value="58" />
         </label>
-        <button id="addSlideBtn" class="primary" type="button">+ Yeni Slayt Ekle</button>
+        <select id="stripModeSelect" title="Dil Bandı">
+          <option value="show">Dil Bandı: Açık</option>
+          <option value="hide">Dil Bandı: Gizli</option>
+        </select>
+        <button id="addSlideBtn" class="primary" type="button">+ Slayt Ekle</button>
         <button id="resetMediaBtn" type="button">Varsayılana Dön</button>
         <button id="logoutBtn" type="button">Çıkış</button>
       </div>
-      <span id="adminStatus" class="admin-status">Düzenleme açık — görsellerin üstüne dokunarak değiştirin</span>
+      <span id="adminStatus">Hazır</span>
     </div>
   </div>
 
@@ -188,62 +227,125 @@
       </div>
 
       <nav class="menu-row">
-        <a href="#products" data-i18n="navProducts">PRODUCTS</a>
-        <a href="#quality" data-i18n="navQuality">QUALITY</a>
-        <a class="active" href="#top" data-i18n="navHome">HOME</a>
-        <a href="#research" data-i18n="navResearch">RESEARCH</a>
-        <a href="#contact" data-i18n="navContact">CONTACT</a>
+        <a href="#products" data-i18n="navProducts">ÜRÜNLER</a>
+        <a href="#quality" data-i18n="navQuality">KALİTE</a>
+        <a class="active" href="#top" data-i18n="navHome">ANA SAYFA</a>
+        <a href="#research" data-i18n="navResearch">ARAŞTIRMA</a>
+        <a href="#contact" data-i18n="navContact">İLETİŞİM</a>
       </nav>
 
       <div class="lang-switch">
-        <button id="btnEn" class="active" type="button">EN</button>
-        <button id="btnTr" type="button">TR</button>
+        <button id="btnEn" type="button">EN</button>
+        <button id="btnTr" class="active" type="button">TR</button>
       </div>
     </div>
   </header>
 
-  <section id="top" class="hero">
-    <button class="arrow prev" id="prevSlide" type="button" aria-label="Önceki">&lsaquo;</button>
-    <div id="slidesContainer" style="width:100%;"></div>
-    <button class="arrow next" id="nextSlide" type="button" aria-label="Sonraki">&rsaquo;</button>
-    <div id="dotsContainer" class="dots"></div>
+  <section id="top" class="hero-shell">
+    <div class="hero-frame">
+      <div id="slidesContainer"></div>
+      <div class="hero-controls">
+        <div class="ctrl-group">
+          <button id="prevSlide" class="ctrl-btn" type="button" aria-label="Önceki">&lsaquo;</button>
+          <button id="nextSlide" class="ctrl-btn" type="button" aria-label="Sonraki">&rsaquo;</button>
+          <span id="slideCounter">01 / 03</span>
+        </div>
+        <div id="dotsContainer" class="dots"></div>
+        <div class="ctrl-group">
+          <div class="slide-actions-admin">
+            <label class="btn primary" style="padding:6px 12px;font-size:12px;">
+              Bu Slaytı Değiştir
+              <input id="replaceSlideInput" type="file" accept="image/*" hidden />
+            </label>
+            <button id="deleteSlideBtn" class="btn" style="padding:6px 12px;font-size:12px;" type="button">Sil</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <div class="translation-strip">
+    <div class="translation-card">
+      <div>
+        <strong id="stripTitle">Kedi Bakımında ≥ %99 Saflık Standardı</strong><br />
+        <span id="stripSub">Görsellerin üzerindeki İngilizce metinler gömülüdür; seçili dile göre özet ve ürün bilgileri burada güncellenir.</span>
+      </div>
+      <div id="stripTag" class="badge" style="margin:0;">NON-MEDICINAL SUPPLEMENT</div>
+    </div>
+  </div>
+
   <section id="products" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="kicker" data-i18n="kickerProducts">FORMÜLASYONLAR</div>
+        <h2 data-i18n="navProducts">ÜRÜNLER</h2>
+      </div>
+    </div>
     <div class="grid-2">
-      <div class="card">
+      <article class="card">
         <div class="img-slot">
           <img id="prod1Img" src="slide1.jpg" alt="45 Tablets" />
           <label class="edit-overlay" for="fileProd1">Ürün 1 Görseli Seç</label>
           <input id="fileProd1" type="file" accept="image/*" hidden />
         </div>
-        <h3>LOTUS 45 Tablets</h3>
-        <p data-i18n="p1Desc">35 mg per tablet &middot; Non-medicinal feline wellness supplement.</p>
-      </div>
-      <div class="card">
+        <span class="badge">45 TABLETS · 35 MG</span>
+        <h3>LOTUS Tablets</h3>
+        <p data-i18n="p1Desc">Günlük kedi bakım rutini için ≥ %99 saflıkta, tıbbi ürün olmayan veteriner takviyesi.</p>
+      </article>
+      <article class="card">
         <div class="img-slot">
           <img id="prod2Img" src="slide2.jpg" alt="6 ml Vial" />
           <label class="edit-overlay" for="fileProd2">Ürün 2 Görseli Seç</label>
           <input id="fileProd2" type="file" accept="image/*" hidden />
         </div>
-        <h3>LOTUS 6 ml / 20 mg Vial</h3>
-        <p data-i18n="p2Desc">Precision liquid format for daily veterinary support routines.</p>
-      </div>
+        <span class="badge">6 ML · 20 MG VIAL</span>
+        <h3>LOTUS Vial</h3>
+        <p data-i18n="p2Desc">Hassas dozajlama için tasarlanmış sıvı veteriner destek formu.</p>
+      </article>
     </div>
   </section>
 
-  <section id="quality" class="section"><div class="card"><h2 data-i18n="navQuality">QUALITY</h2><p style="margin-top:8px;" data-i18n="qDesc">Documented purity checks and clean packaging across every production run.</p></div></section>
-  <section id="research" class="section"><div class="card"><h2 data-i18n="navResearch">RESEARCH</h2><p style="margin-top:8px;" data-i18n="rDesc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p></div></section>
-  <footer id="contact" class="section"><div class="card"><h2 data-i18n="navContact">CONTACT</h2><p style="margin-top:8px;">lotus.dw2yh6grd5.workers.dev</p></div></footer>
+  <section id="quality" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="kicker" data-i18n="kickerQuality">STANDARTLAR</div>
+        <h2 data-i18n="navQuality">KALİTE</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>≥ %99 Saflık</h3><p data-i18n="q1">Her üretim partisinde saflık ve tutarlılık doğrulaması.</p></div>
+      <div class="card"><h3>Seri Takibi</h3><p data-i18n="q2">Lot bazlı kayıt, mühürlü ambalaj ve şeffaf dokümantasyon.</p></div>
+      <div class="card"><h3>Veteriner Odaklı</h3><p data-i18n="q3">İlaç yerine geçmeyen, destekleyici günlük bakım formülü.</p></div>
+    </div>
+  </section>
 
-  <!-- Giriş modalı -->
+  <section id="research" class="section">
+    <div class="sec-head">
+      <div>
+        <div class="kicker" data-i18n="kickerResearch">BİLİMSEL YAKLAŞIM</div>
+        <h2 data-i18n="navResearch">ARAŞTIRMA</h2>
+      </div>
+    </div>
+    <div class="card">
+      <p data-i18n="rDesc">Formülasyon kararları biyoyararlanım, stabilite ve raf ömrü kriterlerine göre değerlendirilir.</p>
+    </div>
+  </section>
+
+  <footer id="contact" class="section" style="padding-top:0;">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 data-i18n="navContact">İLETİŞİM</h2>
+        <p>lotus.dw2yh6grd5.workers.dev</p>
+      </div>
+      <span class="badge" style="margin:0;">LOTUS FIP SUPPLEMENTS</span>
+    </div>
+  </footer>
+
   <div id="loginModal" class="modal-backdrop">
     <div class="modal">
       <h2>Giriş</h2>
-      <div class="row">
-        <input id="loginUser" type="text" placeholder="Kullanıcı adı" />
-        <input id="loginPass" type="password" placeholder="Şifre" />
-      </div>
+      <input id="loginUser" type="text" placeholder="Kullanıcı adı" />
+      <input id="loginPass" type="password" placeholder="Şifre" />
       <div class="row">
         <button id="loginSubmit" class="btn primary" type="button">Giriş Yap</button>
         <button id="loginClose" class="btn" type="button">Kapat</button>
@@ -254,56 +356,71 @@
 
   <script>
     const I18N = {
-      en: { navProducts:"PRODUCTS", navQuality:"QUALITY", navHome:"HOME", navResearch:"RESEARCH", navContact:"CONTACT", p1Desc:"35 mg per tablet · Non-medicinal feline wellness supplement.", p2Desc:"Precision liquid format for daily veterinary support routines.", qDesc:"Documented purity checks and clean packaging across every production run.", rDesc:"Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement." },
-      tr: { navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM", p1Desc:"Tablet başına 35 mg · Tıbbi ürün olmayan kedi destek takviyesi.", p2Desc:"Günlük veteriner destek rutinleri için hassas sıvı form.", qDesc:"Her üretim serisinde kayıtlı saflık kontrolleri ve temiz ambalaj.", rDesc:"Kedi sağlığı için ≥ %99 saflıkta formüle edilmiş, tıbbi ürün olmayan veteriner takviyesi." }
+      tr: {
+        navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM",
+        kickerProducts:"FORMÜLASYONLAR", kickerQuality:"STANDARTLAR", kickerResearch:"BİLİMSEL YAKLAŞIM",
+        stripTitle:"Kedi Bakımında ≥ %99 Saflık Standardı",
+        stripSub:"Görsellerin üzerindeki İngilizce metinler gömülüdür; seçili dile göre özet ve ürün bilgileri burada güncellenir.",
+        stripTag:"TIBBİ ÜRÜN DEĞİLDİR",
+        p1Desc:"Günlük kedi bakım rutini için ≥ %99 saflıkta, tıbbi ürün olmayan veteriner takviyesi.",
+        p2Desc:"Hassas dozajlama için tasarlanmış sıvı veteriner destek formu.",
+        q1:"Her üretim partisinde saflık ve tutarlılık doğrulaması.",
+        q2:"Lot bazlı kayıt, mühürlü ambalaj ve şeffaf dokümantasyon.",
+        q3:"İlaç yerine geçmeyen, destekleyici günlük bakım formülü.",
+        rDesc:"Formülasyon kararları biyoyararlanım, stabilite ve raf ömrü kriterlerine göre değerlendirilir."
+      },
+      en: {
+        navProducts:"PRODUCTS", navQuality:"QUALITY", navHome:"HOME", navResearch:"RESEARCH", navContact:"CONTACT",
+        kickerProducts:"FORMULATIONS", kickerQuality:"STANDARDS", kickerResearch:"SCIENTIFIC APPROACH",
+        stripTitle:"≥ 99% Purity Standard in Feline Care",
+        stripSub:"Embedded text inside uploaded slides cannot be translated; localized summary and product notes update here.",
+        stripTag:"NON-MEDICINAL SUPPLEMENT",
+        p1Desc:"Non-medicinal veterinary supplement formulated at ≥ 99% purity for daily feline routines.",
+        p2Desc:"Precision liquid support format crafted for consistent care.",
+        q1:"Purity and consistency verification across every production batch.",
+        q2:"Lot-level tracking, sealed packaging, and transparent records.",
+        q3:"Supportive daily care formula, not a medicinal product.",
+        rDesc:"Formulation decisions are evaluated against bioavailability, stability, and shelf-life criteria."
+      }
     };
 
-    const DB_NAME = "lotus_media_db";
+    const DB_NAME = "lotus_media_db_v5";
     const DB_STORE = "kv";
     const AUTH_KEY = "lotus_auth_v1";
-
     const defaults = {
       logo: "logo.PNG",
       product1: "slide1.jpg",
       product2: "slide2.jpg",
       slides: ["slide1.jpg", "slide2.jpg", "slide3.jpg"],
-      logoHeight: 82
+      logoHeight: 58,
+      stripMode: "show",
+      lang: "tr"
     };
-
     let state = { ...defaults, slides: [...defaults.slides] };
     let currentSlide = 0;
 
     function openDB() {
-      return new Promise((resolve, reject) => {
+      return new Promise((res, rej) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
       });
     }
-
-    async function dbGet(key) {
+    async function dbGet(k) {
       const db = await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).get(key);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
+      return new Promise((res) => {
+        const r = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(k);
+        r.onsuccess = () => res(r.result); r.onerror = () => res(null);
       });
     }
-
-    async function dbSet(key, val) {
+    async function dbSet(k, v) {
       const db = await openDB();
-      return new Promise((resolve, reject) => {
+      return new Promise((res, rej) => {
         const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put(val, key);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        tx.objectStore(DB_STORE).put(v, k);
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
       });
-    }
-
-    function setStatus(msg) {
-      document.getElementById("adminStatus").textContent = msg;
     }
 
     function compressImage(file, maxSide, cb) {
@@ -312,73 +429,42 @@
         const img = new Image();
         img.onload = () => {
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          const isPng = file.type === "image/png";
-          cb(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.84));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          cb(file.type === "image/png" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function renderSlides() {
-      const container = document.getElementById("slidesContainer");
-      const dots = document.getElementById("dotsContainer");
-      container.innerHTML = "";
-      dots.innerHTML = "";
+    function setLang(lang) {
+      state.lang = lang;
+      const d = I18N[lang] || I18N.tr;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+      document.getElementById("stripTitle").textContent = d.stripTitle;
+      document.getElementById("stripSub").textContent = d.stripSub;
+      document.getElementById("stripTag").textContent = d.stripTag;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnTr").classList.toggle("active", lang === "tr");
+    }
 
+    function renderSlides() {
+      const wrap = document.getElementById("slidesContainer");
+      const dots = document.getElementById("dotsContainer");
+      wrap.innerHTML = ""; dots.innerHTML = "";
       if (currentSlide >= state.slides.length) currentSlide = 0;
       if (currentSlide < 0) currentSlide = state.slides.length - 1;
 
       state.slides.forEach((src, i) => {
-        const slide = document.createElement("div");
-        slide.className = "slide" + (i === currentSlide ? " active" : "");
-
+        const div = document.createElement("div");
+        div.className = "slide" + (i === currentSlide ? " active" : "");
         const img = document.createElement("img");
-        img.src = src;
-        img.alt = "LOTUS Slayt " + (i + 1);
-        slide.appendChild(img);
-
-        const editLbl = document.createElement("label");
-        editLbl.className = "edit-overlay hero-btn";
-        editLbl.textContent = `Slayt ${i + 1} Değiştir`;
-        const fileIn = document.createElement("input");
-        fileIn.type = "file";
-        fileIn.accept = "image/*";
-        fileIn.hidden = true;
-        fileIn.onchange = () => {
-          const f = fileIn.files && fileIn.files[0];
-          if (!f) return;
-          compressImage(f, 1400, async (dataUrl) => {
-            state.slides[i] = dataUrl;
-            await dbSet("state", state);
-            currentSlide = i;
-            renderSlides();
-            setStatus(`Slayt ${i + 1} kaydedildi (Toplam: ${state.slides.length}).`);
-          });
-        };
-        editLbl.appendChild(fileIn);
-        slide.appendChild(editLbl);
-
-        if (state.slides.length > 1) {
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "del-slide-inline";
-          del.textContent = `Slayt ${i + 1} Sil ×`;
-          del.onclick = async () => {
-            state.slides.splice(i, 1);
-            await dbSet("state", state);
-            if (currentSlide >= state.slides.length) currentSlide = state.slides.length - 1;
-            renderSlides();
-            setStatus(`Slayt silindi (Toplam: ${state.slides.length}).`);
-          };
-          slide.appendChild(del);
-        }
-
-        container.appendChild(slide);
+        img.src = src; img.alt = "LOTUS Slide " + (i + 1);
+        div.appendChild(img);
+        wrap.appendChild(div);
 
         const dot = document.createElement("button");
         dot.type = "button";
@@ -386,117 +472,85 @@
         dot.onclick = () => { currentSlide = i; renderSlides(); };
         dots.appendChild(dot);
       });
+      document.getElementById("slideCounter").textContent =
+        String(currentSlide + 1).padStart(2, "0") + " / " + String(state.slides.length).padStart(2, "0");
+      document.getElementById("deleteSlideBtn").disabled = state.slides.length <= 1;
     }
 
     function applyAll() {
       document.documentElement.style.setProperty("--logo-h", state.logoHeight + "px");
       document.getElementById("logoSizeRange").value = state.logoHeight;
       document.getElementById("logoSizeLabel").textContent = state.logoHeight + "px";
+      document.body.classList.toggle("hide-strip", state.stripMode === "hide");
+      document.getElementById("stripModeSelect").value = state.stripMode;
       document.getElementById("siteLogo").src = state.logo;
       document.getElementById("prod1Img").src = state.product1;
       document.getElementById("prod2Img").src = state.product2;
+      setLang(state.lang || "tr");
       renderSlides();
     }
 
     document.getElementById("prevSlide").onclick = () => { currentSlide--; renderSlides(); };
     document.getElementById("nextSlide").onclick = () => { currentSlide++; renderSlides(); };
+    document.getElementById("btnEn").onclick = async () => { setLang("en"); await dbSet("state", state); };
+    document.getElementById("btnTr").onclick = async () => { setLang("tr"); await dbSet("state", state); };
 
     document.getElementById("fileLogo").onchange = (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      compressImage(f, 550, async (d) => {
-        state.logo = d;
-        await dbSet("state", state);
-        applyAll();
-        setStatus("Logo güncellendi.");
-      });
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImage(f, 450, async (d) => { state.logo = d; await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Logo güncellendi."; });
     };
     document.getElementById("fileProd1").onchange = (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      compressImage(f, 900, async (d) => {
-        state.product1 = d;
-        await dbSet("state", state);
-        applyAll();
-        setStatus("Ürün 1 güncellendi.");
-      });
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImage(f, 900, async (d) => { state.product1 = d; await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Ürün 1 güncellendi."; });
     };
     document.getElementById("fileProd2").onchange = (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      compressImage(f, 900, async (d) => {
-        state.product2 = d;
-        await dbSet("state", state);
-        applyAll();
-        setStatus("Ürün 2 güncellendi.");
-      });
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImage(f, 900, async (d) => { state.product2 = d; await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Ürün 2 güncellendi."; });
     };
-
+    document.getElementById("replaceSlideInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImage(f, 1400, async (d) => { state.slides[currentSlide] = d; await dbSet("state", state); renderSlides(); document.getElementById("adminStatus").textContent = `Slayt ${currentSlide + 1} değiştirildi.`; });
+    };
+    document.getElementById("deleteSlideBtn").onclick = async () => {
+      if (state.slides.length <= 1) return;
+      state.slides.splice(currentSlide, 1);
+      await dbSet("state", state);
+      renderSlides();
+      document.getElementById("adminStatus").textContent = "Slayt silindi.";
+    };
     document.getElementById("addSlideBtn").onclick = () => {
-      const picker = document.createElement("input");
-      picker.type = "file";
-      picker.accept = "image/*";
-      picker.onchange = () => {
-        const f = picker.files && picker.files[0];
-        if (!f) return;
+      const p = document.createElement("input"); p.type = "file"; p.accept = "image/*";
+      p.onchange = () => {
+        const f = p.files?.[0]; if (!f) return;
         compressImage(f, 1400, async (d) => {
-          state.slides.push(d);
-          await dbSet("state", state);
-          currentSlide = state.slides.length - 1;
-          renderSlides();
-          setStatus(`Yeni slayt eklendi (Toplam: ${state.slides.length}).`);
+          state.slides.push(d); currentSlide = state.slides.length - 1;
+          await dbSet("state", state); renderSlides();
+          document.getElementById("adminStatus").textContent = `Slayt eklendi (${state.slides.length}).`;
         });
       };
-      picker.click();
+      p.click();
     };
-
     document.getElementById("logoSizeRange").oninput = async (e) => {
-      state.logoHeight = Number(e.target.value);
-      applyAll();
-      await dbSet("state", state);
+      state.logoHeight = Number(e.target.value); applyAll(); await dbSet("state", state);
     };
-
+    document.getElementById("stripModeSelect").onchange = async (e) => {
+      state.stripMode = e.target.value; applyAll(); await dbSet("state", state);
+    };
     document.getElementById("resetMediaBtn").onclick = async () => {
-      state = { ...defaults, slides: [...defaults.slides] };
-      await dbSet("state", state);
-      currentSlide = 0;
-      applyAll();
-      setStatus("Varsayılana dönüldü.");
+      state = { ...defaults, slides: [...defaults.slides] }; currentSlide = 0;
+      await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Varsayılana dönüldü.";
     };
 
-    function setLang(lang) {
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
-      document.getElementById("btnEn").classList.toggle("active", lang === "en");
-      document.getElementById("btnTr").classList.toggle("active", lang === "tr");
-    }
-    document.getElementById("btnEn").onclick = () => setLang("en");
-    document.getElementById("btnTr").onclick = () => setLang("tr");
-
-    // Admin giriş kontrolü (#admin)
     const loginModal = document.getElementById("loginModal");
-    function syncAdminUI() {
-      const ok = sessionStorage.getItem(AUTH_KEY) === "1";
-      document.body.classList.toggle("is-admin", ok);
-    }
-    function openEntry() {
-      if (sessionStorage.getItem(AUTH_KEY) === "1") syncAdminUI();
-      else loginModal.classList.add("open");
-    }
+    function syncAdminUI() { document.body.classList.toggle("is-admin", sessionStorage.getItem(AUTH_KEY) === "1"); }
+    function openEntry() { if (sessionStorage.getItem(AUTH_KEY) === "1") syncAdminUI(); else loginModal.classList.add("open"); }
     if (location.hash === "#admin") openEntry();
     window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
-
     document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
-    document.getElementById("logoutBtn").onclick = () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      syncAdminUI();
-    };
+    document.getElementById("logoutBtn").onclick = () => { sessionStorage.removeItem(AUTH_KEY); syncAdminUI(); };
     document.getElementById("loginSubmit").onclick = () => {
       if (document.getElementById("loginUser").value.trim() === "admin" && document.getElementById("loginPass").value === "lotus2026") {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        document.getElementById("loginErr").textContent = "";
-        loginModal.classList.remove("open");
-        syncAdminUI();
+        sessionStorage.setItem(AUTH_KEY, "1"); loginModal.classList.remove("open"); syncAdminUI();
       } else {
         document.getElementById("loginErr").textContent = "Bilgiler hatalı.";
       }
@@ -505,8 +559,7 @@
     (async () => {
       const saved = await dbGet("state");
       if (saved) state = { ...defaults, ...saved, slides: Array.isArray(saved.slides) && saved.slides.length ? saved.slides : [...defaults.slides] };
-      syncAdminUI();
-      applyAll();
+      syncAdminUI(); applyAll();
     })();
   </script>
 </body>

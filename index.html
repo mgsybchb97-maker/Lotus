@@ -14,7 +14,7 @@
       --gold: #c69f56;
       --crimson: #7a1c23;
       --line: rgba(33,22,17,.12);
-      --logo-h: 56px;
+      --logo-h: 96px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -33,11 +33,20 @@
     }
     .nav-wrap {
       max-width: 1320px; margin: 0 auto;
-      height: 70px; padding: 0 24px;
+      min-height: 82px; padding: 8px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .brand-slot { position: relative; display: inline-flex; align-items: center; height: 58px; flex-shrink: 0; }
-    .brand-slot img { height: var(--logo-h); max-height: 60px; width: auto; max-width: 210px; object-fit: contain; display: block; }
+    .brand-slot {
+      position: relative; display: inline-flex; align-items: center;
+      height: auto; flex-shrink: 0;
+    }
+    .brand-slot img {
+      height: var(--logo-h);
+      width: auto;
+      max-width: 360px;
+      object-fit: contain;
+      display: block;
+    }
     .menu-row {
       display: flex; align-items: center; gap: 26px;
       font-family: system-ui, -apple-system, sans-serif;
@@ -62,15 +71,11 @@
     body.is-admin .admin-bar { display: block; }
     .admin-bar-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .admin-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .admin-bar button, .admin-bar input[type="text"] {
-      padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(245,234,212,.28);
-      background: rgba(255,255,255,.08); color: #fff; font-size: 12px;
+    .admin-bar button {
+      padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(245,234,212,.28);
+      background: rgba(255,255,255,.08); color: #fff; font-size: 12px; cursor: pointer;
     }
-    .admin-bar input[type="color"] { width: 30px; height: 28px; padding: 1px; border: 1px solid rgba(245,234,212,.35); border-radius: 6px; background: transparent; cursor: pointer; }
-    .color-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
-    .admin-bar button { cursor: pointer; }
     .admin-bar button.primary { background: var(--crimson); border-color: var(--crimson); font-weight: 600; }
-    .admin-bar input::placeholder { color: rgba(245,234,212,.6); }
 
     .edit-overlay {
       display: none; position: absolute; inset: 0; z-index: 8;
@@ -91,20 +96,6 @@
     .slide { display: none; position: relative; width: 100%; }
     .slide.active { display: block; }
     .slide img { width: 100%; aspect-ratio: 16 / 8; max-height: 74vh; object-fit: cover; display: block; pointer-events: none; }
-
-    .hotspot-btn {
-      position: absolute; z-index: 12;
-      transform: translate(-50%, -50%);
-      padding: 11px 22px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.35);
-      text-decoration: none;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-      box-shadow: 0 12px 28px rgba(0,0,0,.35);
-      white-space: nowrap; touch-action: none;
-    }
-    body.is-admin .hotspot-btn { outline: 2px dashed var(--gold); cursor: grab; }
-    body.is-admin .hotspot-btn:active { cursor: grabbing; }
 
     .dots {
       position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 14;
@@ -169,8 +160,9 @@
     .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 
     @media (max-width: 900px) {
-      .nav-wrap { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
+      .nav-wrap { flex-wrap: wrap; min-height: auto; padding: 10px 16px; gap: 10px; }
       .menu-row { order: 3; width: 100%; justify-content: center; gap: 14px; font-size: 10px; overflow-x: auto; }
+      .brand-slot img { max-width: 260px; }
       .hero-shell, .section { padding-left: 14px; padding-right: 14px; }
       .slide img { aspect-ratio: 16 / 10; }
     }
@@ -181,17 +173,10 @@
     <div class="admin-bar-inner">
       <div class="admin-controls">
         <label style="display:flex;align-items:center;gap:6px;">
-          Logo: <strong id="logoSizeLabel">56px</strong>
-          <input id="logoSizeRange" type="range" min="38" max="60" value="56" />
+          Logo: <strong id="logoSizeLabel">96px</strong>
+          <input id="logoSizeRange" type="range" min="56" max="140" value="96" />
         </label>
         <button id="addSlideBtn" class="primary" type="button">+ Slayt Ekle</button>
-        <input id="btnTextTr" type="text" placeholder="TR Metin (ör. İncele)" style="width:130px;" />
-        <input id="btnTextEn" type="text" placeholder="EN Metin (ör. Explore)" style="width:130px;" />
-        <input id="btnUrl" type="text" placeholder="Link (#products)" style="width:130px;" />
-        <label class="color-pill">Zemin <input id="btnBgColor" type="color" value="#7a1c23" /></label>
-        <label class="color-pill">Yazı <input id="btnFgColor" type="color" value="#ffffff" /></label>
-        <button id="saveHotspotBtn" class="primary" type="button">Butonu Kaydet</button>
-        <button id="removeHotspotBtn" type="button">Sil</button>
         <button id="resetMediaBtn" type="button">Sıfırla</button>
         <button id="logoutBtn" type="button">Çıkış</button>
       </div>
@@ -335,7 +320,7 @@
       }
     };
 
-    const DB_NAME = "lotus_media_db_v8";
+    const DB_NAME = "lotus_media_db_v10";
     const DB_STORE = "kv";
     const AUTH_KEY = "lotus_auth_v1";
 
@@ -343,12 +328,12 @@
       logo: "logo.PNG",
       product1: "slide1.jpg",
       product2: "slide2.jpg",
-      logoHeight: 56,
+      logoHeight: 96,
       lang: "tr",
       slides: [
-        { tr: "slide1.jpg", en: "slide1.jpg", button: null },
-        { tr: "slide2.jpg", en: "slide2.jpg", button: null },
-        { tr: "slide3.jpg", en: "slide3.jpg", button: null }
+        { tr: "slide1.jpg", en: "slide1.jpg" },
+        { tr: "slide2.jpg", en: "slide2.jpg" },
+        { tr: "slide3.jpg", en: "slide3.jpg" }
       ]
     };
 
@@ -418,42 +403,6 @@
       renderSlideDock();
     }
 
-    function syncHotspotInputs() {
-      const b = state.slides[currentSlide]?.button;
-      document.getElementById("btnTextTr").value = b?.textTr || "";
-      document.getElementById("btnTextEn").value = b?.textEn || "";
-      document.getElementById("btnUrl").value = b?.url || "";
-      document.getElementById("btnBgColor").value = b?.bg || "#7a1c23";
-      document.getElementById("btnFgColor").value = b?.fg || "#ffffff";
-    }
-
-    function attachDrag(el, slideObj) {
-      let dragging = false;
-      const frame = document.getElementById("heroFrame");
-      el.addEventListener("pointerdown", (e) => {
-        if (!isAdmin()) return;
-        dragging = true; e.preventDefault(); e.stopPropagation();
-        el.setPointerCapture(e.pointerId);
-      });
-      el.addEventListener("pointermove", (e) => {
-        if (!dragging || !isAdmin()) return;
-        const rect = frame.getBoundingClientRect();
-        const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
-        const y = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
-        el.style.left = x + "%"; el.style.top = y + "%";
-        slideObj.button.x = Number(x.toFixed(1));
-        slideObj.button.y = Number(y.toFixed(1));
-      });
-      const endDrag = async () => {
-        if (!dragging) return;
-        dragging = false;
-        await dbSet("state", state);
-        document.getElementById("adminStatus").textContent = "Buton konumu kaydedildi.";
-      };
-      el.addEventListener("pointerup", endDrag);
-      el.addEventListener("pointercancel", endDrag);
-    }
-
     function renderSlides() {
       const wrap = document.getElementById("slidesContainer");
       const dots = document.getElementById("dotsContainer");
@@ -470,31 +419,12 @@
         img.src = state.lang === "en" ? (s.en || s.tr) : (s.tr || s.en);
         img.alt = "LOTUS Slide " + (i + 1);
         div.appendChild(img);
-
-        if (s.button) {
-          const labelText = state.lang === "en"
-            ? (s.button.textEn || s.button.textTr || "")
-            : (s.button.textTr || s.button.textEn || "");
-          if (labelText) {
-            const a = document.createElement("a");
-            a.className = "hotspot-btn";
-            a.href = s.button.url || "#products";
-            a.textContent = labelText;
-            a.style.left = (s.button.x ?? 50) + "%";
-            a.style.top = (s.button.y ?? 75) + "%";
-            a.style.background = s.button.bg || "#7a1c23";
-            a.style.color = s.button.fg || "#ffffff";
-            a.addEventListener("click", (e) => { if (isAdmin()) e.preventDefault(); });
-            attachDrag(a, s);
-            div.appendChild(a);
-          }
-        }
         wrap.appendChild(div);
 
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "dot" + (i === currentSlide ? " active" : "");
-        dot.onclick = () => { currentSlide = i; renderSlides(); renderSlideDock(); syncHotspotInputs(); };
+        dot.onclick = () => { currentSlide = i; renderSlides(); renderSlideDock(); };
         dots.appendChild(dot);
       });
     }
@@ -551,7 +481,7 @@
           del.onclick = async () => {
             state.slides.splice(i, 1);
             await dbSet("state", state);
-            renderSlides(); renderSlideDock(); syncHotspotInputs();
+            renderSlides(); renderSlideDock();
           };
           btns.appendChild(del);
         }
@@ -570,17 +500,17 @@
 
     async function addNewSlide() {
       const last = state.slides[state.slides.length - 1] || defaults.slides[0];
-      state.slides.push({ tr: last.tr || "slide1.jpg", en: last.en || "slide1.jpg", button: null });
+      state.slides.push({ tr: last.tr || "slide1.jpg", en: last.en || "slide1.jpg" });
       currentSlide = state.slides.length - 1;
       await dbSet("state", state);
-      renderSlides(); renderSlideDock(); syncHotspotInputs();
+      renderSlides(); renderSlideDock();
       document.getElementById("adminStatus").textContent = `Yeni slayt eklendi (Toplam: ${state.slides.length}).`;
     }
 
     const heroFrame = document.getElementById("heroFrame");
     let startX = 0, startY = 0, tracking = false;
     heroFrame.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".hotspot-btn") || e.target.closest(".dot")) return;
+      if (e.target.closest(".dot")) return;
       tracking = true; startX = e.clientX; startY = e.clientY;
     });
     heroFrame.addEventListener("pointerup", (e) => {
@@ -589,7 +519,7 @@
       const dx = e.clientX - startX; const dy = e.clientY - startY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
         currentSlide += dx < 0 ? 1 : -1;
-        renderSlides(); renderSlideDock(); syncHotspotInputs();
+        renderSlides(); renderSlideDock();
       }
     });
 
@@ -601,7 +531,6 @@
       document.getElementById("prod1Img").src = state.product1;
       document.getElementById("prod2Img").src = state.product2;
       setLang(state.lang || "tr");
-      syncHotspotInputs();
     }
 
     document.getElementById("btnEn").onclick = async () => { setLang("en"); await dbSet("state", state); };
@@ -611,7 +540,7 @@
 
     document.getElementById("fileLogo").onchange = async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      state.logo = await compressImage(f, 450); await dbSet("state", state); applyAll();
+      state.logo = await compressImage(f, 650); await dbSet("state", state); applyAll();
       document.getElementById("adminStatus").textContent = "Logo güncellendi.";
     };
     document.getElementById("fileProd1").onchange = async (e) => {
@@ -621,28 +550,6 @@
     document.getElementById("fileProd2").onchange = async (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       state.product2 = await compressImage(f, 900); await dbSet("state", state); applyAll();
-    };
-
-    document.getElementById("saveHotspotBtn").onclick = async () => {
-      const s = state.slides[currentSlide];
-      const textTr = document.getElementById("btnTextTr").value.trim();
-      const textEn = document.getElementById("btnTextEn").value.trim();
-      const url = document.getElementById("btnUrl").value.trim() || "#products";
-      const bg = document.getElementById("btnBgColor").value || "#7a1c23";
-      const fg = document.getElementById("btnFgColor").value || "#ffffff";
-      if (!textTr && !textEn) return;
-      const prev = s.button || { x: 50, y: 78 };
-      s.button = { textTr, textEn, url, bg, fg, x: prev.x, y: prev.y };
-      await dbSet("state", state);
-      renderSlides();
-      document.getElementById("adminStatus").textContent = "Buton kaydedildi — parmağınızla sürükleyebilirsiniz.";
-    };
-
-    document.getElementById("removeHotspotBtn").onclick = async () => {
-      state.slides[currentSlide].button = null;
-      await dbSet("state", state);
-      syncHotspotInputs(); renderSlides();
-      document.getElementById("adminStatus").textContent = "Buton kaldırıldı.";
     };
 
     document.getElementById("logoSizeRange").oninput = async (e) => {

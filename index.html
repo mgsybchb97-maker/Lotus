@@ -3,1078 +3,482 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOTUS — FIP Supplements | Purity at the Core of Feline Care</title>
-  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            pearl: '#FAF9F6',
-            cream: '#F3EFE9',
-            espresso: '#1F1610',
-            'espresso-light': '#2E2219',
-            gold: '#D8BA85',
-            'gold-dark': '#B89458',
-            crimson: '#8B1E24',
-            'crimson-dark': '#6E161B',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <title>LOTUS FIP SUPPLEMENTS</title>
   <style>
-    /* Smooth scrolling & base luxury polish */
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #faf7f2;
+      --ink: #241914;
+      --espresso: #1e130e;
+      --gold: #c8a25a;
+      --crimson: #7d1d24;
+      --logo-h: 72px;
     }
-    body {
-      background-color: #FAF9F6;
-      color: #1F1610;
-      overflow-x: hidden;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: #f6f1ea; border-bottom: 1px solid rgba(36,25,20,.12);
+      padding: 12px 24px;
+    }
+    .nav-wrap {
+      max-width: 1240px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .brand-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .brand-link img {
+      height: var(--logo-h);
+      max-height: none;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex; border: 1px solid rgba(36,25,20,.25); border-radius: 999px; overflow: hidden;
+      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink);
+    }
+    .lang-switch button.active { background: var(--crimson); color: #fff; }
+    .menu-row {
+      max-width: 1240px; margin: 10px auto 0;
+      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+      font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 4px; }
+    .menu-row a.active { border-bottom: 2px solid var(--gold); font-weight: 700; }
+
+    /* Gizli admin tetikleyicileri (sadece giriş yapıldığında veya #admin ile görünür) */
+    .admin-hidden { display: none !important; }
+    .admin-badge {
+      font-family: system-ui, sans-serif; font-size: 12px; padding: 6px 12px;
+      border-radius: 999px; border: 1px solid rgba(36,25,20,.25); background: #fff; cursor: pointer;
+    }
+    .fab-upload {
+      position: fixed; right: 20px; bottom: 20px; z-index: 45;
+      background: var(--crimson); color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 18px; font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .1em;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.25);
     }
 
-    /* Hero carousel transitions */
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
-      z-index: 1;
+    /* Hero Carousel (çift katman çakışması engelli) */
+    .hero {
+      position: relative; min-height: 540px; background: var(--espresso); color: #fff; overflow: hidden;
     }
-    .hero-slide.active {
-      opacity: 1;
-      visibility: visible;
-      z-index: 2;
+    .slide { display: none; position: relative; min-height: 540px; width: 100%; }
+    .slide.active { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 32px; padding: 48px 64px; }
+    .slide-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; z-index: 0;
     }
+    .slide-copy { position: relative; z-index: 2; max-width: 560px; }
+    .eyebrow { color: var(--gold); font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; }
+    .slide h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; margin-bottom: 16px; }
+    .slide p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.88); margin-bottom: 24px; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; font-family: system-ui, sans-serif; font-size: 12px; }
+    .pills span { border: 1px solid rgba(200,162,90,.55); padding: 7px 14px; border-radius: 999px; color: #f3e5c8; }
+    .cta {
+      display: inline-block; background: var(--crimson); color: #fff; text-decoration: none;
+      padding: 13px 22px; border-radius: 6px; font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: .12em;
+    }
+    .slide-media { position: relative; z-index: 2; display: flex; justify-content: center; }
+    .slide-media img {
+      max-height: 410px; width: 100%; max-width: 540px; object-fit: contain;
+      border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+    .arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+      width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35);
+      background: rgba(20,12,9,.6); color: #fff; font-size: 22px; cursor: pointer;
+    }
+    .arrow.prev { left: 16px; }
+    .arrow.next { right: 16px; }
+    .dots {
+      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5;
+      display: flex; align-items: center; gap: 8px; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .18em;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: rgba(255,255,255,.35); cursor: pointer; }
+    .dot.active { width: 26px; background: var(--gold); }
 
-    /* Custom subtle gold underline for active nav */
-    .nav-link {
-      position: relative;
-      transition: color 0.25s ease;
-    }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -10px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #8B1E24, #D8BA85, transparent);
-      transform: scaleX(0);
-      transition: transform 0.3s ease;
-    }
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      transform: scaleX(1);
-    }
+    /* Sections */
+    .section { max-width: 1200px; margin: 0 auto; padding: 64px 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #fff; border: 1px solid rgba(36,25,20,.12); border-radius: 14px; padding: 20px; }
+    .card img { width: 100%; height: 240px; object-fit: contain; background: #f6f1ea; border-radius: 10px; margin-bottom: 14px; }
 
-    /* Drag & drop highlight */
-    .upload-dropzone.dragover {
-      border-color: #D8BA85 !important;
-      background-color: rgba(216, 186, 133, 0.14) !important;
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.65);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 780px; max-height: 90vh; overflow: auto;
+      background: #fff; color: var(--ink); border-radius: 16px; padding: 24px;
+    }
+    .modal h2 { margin-bottom: 12px; }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0; }
+    .drop-box {
+      border: 1.5px dashed rgba(36,25,20,.3); border-radius: 12px; padding: 14px; text-align: center;
+      font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; background: #faf7f2;
+    }
+    .drop-box img { width: 100%; height: 96px; object-fit: contain; margin-top: 8px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    input[type="text"], input[type="password"] {
+      padding: 10px 12px; border: 1px solid rgba(36,25,20,.25); border-radius: 8px; font-size: 14px;
+    }
+    .btn {
+      padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(36,25,20,.2);
+      background: #fff; color: var(--ink); font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer;
+    }
+    .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 
-    /* Custom scrollbar for admin drawer */
-    .admin-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .admin-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .admin-scroll::-webkit-scrollbar-thumb {
-      background: rgba(216, 186, 133, 0.4);
-      border-radius: 999px;
-    }
-
-    /* Subtle slide-up toast */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 16px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .toast-animate {
-      animation: toastIn 0.3s ease forwards;
+    @media (max-width: 820px) {
+      .slide.active { grid-template-columns: 1fr; padding: 36px 24px 64px; }
+      .menu-row { gap: 14px; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-crimson selection:text-white">
-
-  <!-- ===================== HEADER / NAVIGATION ===================== -->
-  <header class="sticky top-0 z-40 bg-pearl/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Row: Mobile Menu | Centered Logo | Language + Admin -->
-      <div class="relative flex items-center justify-between py-3 sm:py-4 min-h-[76px]">
-        <!-- Left: Mobile Hamburger & Subtle Admin Badge on Desktop -->
-        <div class="flex items-center gap-2 sm:gap-3 z-10">
-          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu"
-            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-espresso hover:bg-cream transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-
-          <button id="adminToggleBtn" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide border border-espresso/15 bg-white/80 text-espresso hover:border-gold hover:bg-cream transition shadow-sm">
-            <svg id="adminLockIcon" class="w-3.5 h-3.5 text-crimson" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span id="adminBtnLabel">Admin</span>
-          </button>
-        </div>
-
-        <!-- Center: Prominent Customizable LOTUS Logo Slot -->
-        <a href="#home" class="absolute left-1/2 -translate-x-1/2 flex items-center justify-center max-w-[60%] sm:max-w-none">
-          <div id="headerLogoContainer" class="flex items-center justify-center transition-all duration-200">
-            <!-- Populated dynamically with uploaded image or crisp default SVG/typographic logo -->
-          </div>
-        </a>
-
-        <!-- Right: EN / TR Bilingual Toggle Pill -->
-        <div class="flex items-center z-10">
-          <div class="inline-flex items-center p-1 rounded-full bg-cream border border-espresso/10 shadow-inner" role="group" aria-label="Language Toggle">
-            <button id="langEnBtn" type="button"
-              class="px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-crimson text-white shadow">
-              EN
-            </button>
-            <button id="langTrBtn" type="button"
-              class="px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-espresso/70 hover:text-espresso">
-              TR
-            </button>
-          </div>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="nav-left">
+        <button id="adminBadgeBtn" class="admin-badge admin-hidden" type="button">Admin Panel</button>
+      </div>
+      <a class="brand-link" href="#top">
+        <img id="siteLogo" src="logo.PNG" alt="LOTUS" />
+      </a>
+      <div class="nav-right">
+        <div class="lang-switch" aria-label="Language">
+          <button id="btnEn" class="active" type="button">EN</button>
+          <button id="btnTr" type="button">TR</button>
         </div>
       </div>
-
-      <!-- Desktop Navigation Row -->
-      <nav class="hidden md:flex items-center justify-center gap-10 lg:gap-14 pb-3.5 pt-2 border-t border-espresso/5 text-xs font-semibold tracking-[0.2em] uppercase text-espresso/80">
-        <a href="#products" class="nav-link hover:text-crimson" data-i18n="nav_products">PRODUCTS</a>
-        <a href="#quality" class="nav-link hover:text-crimson" data-i18n="nav_quality">QUALITY</a>
-        <a href="#home" class="nav-link active text-espresso hover:text-crimson" data-i18n="nav_home">HOME</a>
-        <a href="#research" class="nav-link hover:text-crimson" data-i18n="nav_research">RESEARCH</a>
-        <a href="#contact" class="nav-link hover:text-crimson" data-i18n="nav_contact">CONTACT</a>
-      </nav>
     </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden bg-pearl border-t border-espresso/10 px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase text-espresso hover:bg-cream" data-i18n="nav_home">HOME</a>
-      <a href="#products" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase text-espresso hover:bg-cream" data-i18n="nav_products">PRODUCTS</a>
-      <a href="#quality" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase text-espresso hover:bg-cream" data-i18n="nav_quality">QUALITY</a>
-      <a href="#research" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase text-espresso hover:bg-cream" data-i18n="nav_research">RESEARCH</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.18em] uppercase text-espresso hover:bg-cream" data-i18n="nav_contact">CONTACT</a>
-    </div>
+    <nav class="menu-row">
+      <a href="#products" data-i18n="navProducts">PRODUCTS</a>
+      <a href="#quality" data-i18n="navQuality">QUALITY</a>
+      <a class="active" href="#top" data-i18n="navHome">HOME</a>
+      <a href="#research" data-i18n="navResearch">RESEARCH</a>
+      <a href="#contact" data-i18n="navContact">CONTACT</a>
+    </nav>
   </header>
 
-  <!-- ===================== HERO CAROUSEL SECTION ===================== -->
-  <section id="home" class="relative w-full h-[540px] sm:h-[600px] lg:h-[660px] bg-espresso overflow-hidden select-none">
+  <section id="top" class="hero">
+    <button class="arrow prev" id="prevSlide" type="button" aria-label="Previous">&lsaquo;</button>
+    <button class="arrow next" id="nextSlide" type="button" aria-label="Next">&rsaquo;</button>
 
-    <!-- Slide 1 -->
-    <div class="hero-slide active" data-slide="0">
-      <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700" id="slideBg0"
-        style="background-image: radial-gradient(circle at 75% 45%, rgba(216,186,133,0.18), rgba(31,22,16,0.96) 65%);">
-      </div>
-      <!-- Readability gradient overlay -->
-      <div class="absolute inset-0 bg-gradient-to-r from-espresso/95 via-espresso/75 to-espresso/30"></div>
-      <div class="relative z-10 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-14 flex items-center">
-        <div class="max-w-xl">
-          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-gold uppercase mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-            <span data-i18n="s1_eyebrow">01 / BRAND VISION &amp; PURITY</span>
-          </div>
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] font-semibold text-white tracking-tight uppercase" data-i18n="s1_title">
-            PURITY AT THE CORE OF FELINE CARE
-          </h1>
-          <p class="mt-4 text-xs sm:text-sm font-semibold tracking-[0.22em] text-gold uppercase" data-i18n="s1_subtitle">
-            LOTUS FIP SUPPLEMENTS
-          </p>
-          <p class="mt-3 text-sm sm:text-base text-pearl/85 leading-relaxed max-w-lg" data-i18n="s1_desc">
-            Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-gold uppercase" data-i18n="s1_badge1">≥ 99% PURITY</span>
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-pearl uppercase" data-i18n="s1_badge2">NOT A MEDICINAL PRODUCT</span>
-          </div>
-          <div class="mt-8">
-            <a href="#products" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs font-bold tracking-[0.18em] uppercase shadow-lg shadow-black/40 transition transform hover:-translate-y-0.5">
-              <span data-i18n="s1_cta">DISCOVER LOTUS</span>
-              <span>→</span>
-            </a>
-          </div>
+    <article class="slide active" data-index="0">
+      <img class="slide-bg" data-slot="slide1" src="slide1.jpg" alt="" />
+      <div class="slide-copy">
+        <div class="eyebrow" data-i18n="s1Eyebrow">01 / BRAND VISION &amp; PURITY</div>
+        <h1 data-i18n="s1Title">PURITY AT THE CORE OF FELINE CARE</h1>
+        <p data-i18n="s1Desc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p>
+        <div class="pills">
+          <span data-i18n="pillPurity">&ge; 99% PURITY</span>
+          <span data-i18n="pillNonMed">NOT A MEDICINAL PRODUCT</span>
         </div>
+        <a class="cta" href="#products" data-i18n="ctaDiscover">DISCOVER LOTUS &rarr;</a>
       </div>
-    </div>
+      <div class="slide-media">
+        <img data-slot="slide1" src="slide1.jpg" alt="LOTUS Slide 1" />
+      </div>
+    </article>
 
-    <!-- Slide 2 -->
-    <div class="hero-slide" data-slide="1">
-      <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700" id="slideBg1"
-        style="background-image: radial-gradient(circle at 75% 45%, rgba(139,30,36,0.28), rgba(31,22,16,0.96) 65%);">
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-r from-espresso/95 via-espresso/75 to-espresso/30"></div>
-      <div class="relative z-10 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-14 flex items-center">
-        <div class="max-w-xl">
-          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-gold uppercase mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-            <span data-i18n="s2_eyebrow">02 / FORMATS &amp; DAILY USE</span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] font-semibold text-white tracking-tight uppercase" data-i18n="s2_title">
-            TABLETS OR 6 ML VIAL FOR EASY ROUTINES
-          </h2>
-          <p class="mt-4 text-xs sm:text-sm font-semibold tracking-[0.22em] text-gold uppercase" data-i18n="s2_subtitle">
-            TWO TAILORED FORMATS
-          </p>
-          <p class="mt-3 text-sm sm:text-base text-pearl/85 leading-relaxed max-w-lg" data-i18n="s2_desc">
-            Choose 45 tablets (35 mg each) or a 6 ml (20 mg) vial to fit your cat's daily care routine.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-gold uppercase" data-i18n="s2_badge1">45 TABLETS · 35 MG</span>
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-pearl uppercase" data-i18n="s2_badge2">6 ML · 20 MG VIAL</span>
-          </div>
-          <div class="mt-8">
-            <a href="#products" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs font-bold tracking-[0.18em] uppercase shadow-lg shadow-black/40 transition transform hover:-translate-y-0.5">
-              <span data-i18n="s2_cta">COMPARE FORMATS</span>
-              <span>→</span>
-            </a>
-          </div>
+    <article class="slide" data-index="1">
+      <img class="slide-bg" data-slot="slide2" src="slide2.jpg" alt="" />
+      <div class="slide-copy">
+        <div class="eyebrow" data-i18n="s2Eyebrow">02 / FORMATS &amp; DAILY USE</div>
+        <h1 data-i18n="s2Title">TABLETS OR 6 ML VIAL</h1>
+        <p data-i18n="s2Desc">Two tailored formats designed for consistent daily feline care routines.</p>
+        <div class="pills">
+          <span>45 TABLETS &middot; 35 MG</span>
+          <span>6 ML &middot; 20 MG VIAL</span>
         </div>
+        <a class="cta" href="#products" data-i18n="ctaCompare">COMPARE FORMATS &rarr;</a>
       </div>
-    </div>
+      <div class="slide-media">
+        <img data-slot="slide2" src="slide2.jpg" alt="LOTUS Slide 2" />
+      </div>
+    </article>
 
-    <!-- Slide 3 -->
-    <div class="hero-slide" data-slide="2">
-      <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700" id="slideBg2"
-        style="background-image: radial-gradient(circle at 75% 45%, rgba(216,186,133,0.22), rgba(31,22,16,0.96) 65%);">
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-r from-espresso/95 via-espresso/75 to-espresso/30"></div>
-      <div class="relative z-10 max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-14 flex items-center">
-        <div class="max-w-xl">
-          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.22em] text-gold uppercase mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-            <span data-i18n="s3_eyebrow">03 / QUALITY &amp; TRANSPARENCY</span>
-          </div>
-          <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] font-semibold text-white tracking-tight uppercase" data-i18n="s3_title">
-            CONSISTENT QUALITY IN EVERY BATCH
-          </h2>
-          <p class="mt-4 text-xs sm:text-sm font-semibold tracking-[0.22em] text-gold uppercase" data-i18n="s3_subtitle">
-            VERIFIED STANDARDS
-          </p>
-          <p class="mt-3 text-sm sm:text-base text-pearl/85 leading-relaxed max-w-lg" data-i18n="s3_desc">
-            Crafted under strict quality controls with transparent labeling and batch consistency.
-          </p>
-          <div class="mt-6 flex flex-wrap gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-gold uppercase" data-i18n="s3_badge1">BATCH VERIFIED</span>
-            <span class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-espresso/60 backdrop-blur-sm text-[11px] font-semibold tracking-[0.14em] text-pearl uppercase" data-i18n="s3_badge2">LAB TESTED</span>
-          </div>
-          <div class="mt-8">
-            <a href="#quality" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs font-bold tracking-[0.18em] uppercase shadow-lg shadow-black/40 transition transform hover:-translate-y-0.5">
-              <span data-i18n="s3_cta">VIEW QUALITY</span>
-              <span>→</span>
-            </a>
-          </div>
+    <article class="slide" data-index="2">
+      <img class="slide-bg" data-slot="slide3" src="slide3.jpg" alt="" />
+      <div class="slide-copy">
+        <div class="eyebrow" data-i18n="s3Eyebrow">03 / QUALITY &amp; TRANSPARENCY</div>
+        <h1 data-i18n="s3Title">VERIFIED BATCH STANDARDS</h1>
+        <p data-i18n="s3Desc">Documented purity checks and clean packaging across every production run.</p>
+        <div class="pills">
+          <span data-i18n="pillPurity">&ge; 99% PURITY</span>
+          <span data-i18n="pillBatch">BATCH VERIFIED</span>
         </div>
+        <a class="cta" href="#quality" data-i18n="ctaQuality">QUALITY STANDARDS &rarr;</a>
       </div>
-    </div>
-
-    <!-- Left / Right Carousel Arrows -->
-    <button id="prevSlideBtn" type="button" aria-label="Previous Slide"
-      class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-espresso/50 hover:bg-crimson/90 border border-gold/40 text-pearl flex items-center justify-center backdrop-blur-sm transition">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-    <button id="nextSlideBtn" type="button" aria-label="Next Slide"
-      class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-espresso/50 hover:bg-crimson/90 border border-gold/40 text-pearl flex items-center justify-center backdrop-blur-sm transition">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
-
-    <!-- Bottom Dot Indicators & Counter -->
-    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2">
-      <div class="flex items-center gap-2.5">
-        <button class="hero-dot w-6 h-2 rounded-full bg-gold transition-all" data-goto="0" aria-label="Slide 1"></button>
-        <button class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" data-goto="1" aria-label="Slide 2"></button>
-        <button class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" data-goto="2" aria-label="Slide 3"></button>
+      <div class="slide-media">
+        <img data-slot="slide3" src="slide3.jpg" alt="LOTUS Slide 3" />
       </div>
-      <span id="slideCounter" class="text-[10px] font-semibold tracking-[0.22em] text-pearl/70 uppercase">SLIDE 01 / 03</span>
+    </article>
+
+    <div class="dots">
+      <button class="dot active" data-go="0" type="button" aria-label="Slide 1"></button>
+      <button class="dot" data-go="1" type="button" aria-label="Slide 2"></button>
+      <button class="dot" data-go="2" type="button" aria-label="Slide 3"></button>
+      <span id="slideCounter">SLIDE 01 / 03</span>
     </div>
   </section>
 
-  <!-- ===================== PRODUCTS SECTION ===================== -->
-  <section id="products" class="py-16 sm:py-24 bg-pearl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-semibold tracking-[0.24em] text-gold-dark uppercase" data-i18n="prod_eyebrow">TAILORED FELINE WELLNESS</span>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-espresso" data-i18n="prod_heading">Our Two Precision Formats</h2>
-        <p class="mt-3 text-sm sm:text-base text-espresso/70" data-i18n="prod_sub">
-          Designed for consistent daily routines with transparent purity standards.
-        </p>
+  <section id="products" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <img data-slot="product1" src="slide1.jpg" alt="45 Tablets" />
+        <h3>LOTUS 45 Tablets</h3>
+        <p data-i18n="p1Desc">35 mg per tablet &middot; Non-medicinal feline wellness supplement.</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-        <!-- Product 1: 45 Tablets / 35 mg -->
-        <article class="group bg-white rounded-3xl border border-espresso/10 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
-          <div class="relative aspect-[4/3] bg-cream flex items-center justify-center overflow-hidden">
-            <img id="productImg1" alt="LOTUS 45 Tablets" class="hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div id="productPlaceholder1" class="flex flex-col items-center justify-center p-8 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-espresso/5 border border-gold/40 flex items-center justify-center mb-3">
-                <svg class="w-8 h-8 text-gold-dark" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <rect x="6" y="4" width="12" height="16" rx="3"></rect>
-                  <path d="M9 8h6M9 12h6M9 16h3"></path>
-                </svg>
-              </div>
-              <span class="font-serif text-lg text-espresso font-semibold" data-i18n="p1_title">45 Tablets · 35 mg</span>
-              <span class="mt-1 text-xs text-espresso/50" data-i18n="upload_hint">Upload product photo in Admin Mode</span>
-            </div>
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 text-gold text-[10px] font-bold tracking-[0.18em] uppercase backdrop-blur-sm">≥ 99% PURITY</span>
-          </div>
-          <div class="p-7 sm:p-8 flex-1 flex flex-col">
-            <h3 class="font-serif text-2xl font-semibold text-espresso" data-i18n="p1_title">45 Tablets · 35 mg</h3>
-            <p class="mt-2.5 text-sm text-espresso/75 leading-relaxed" data-i18n="p1_desc">
-              Convenient tablet format with 35 mg per tablet, designed for structured daily feline wellness routines.
-            </p>
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-espresso/80 border-t border-espresso/10 pt-5">
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_count">Count</span><span class="font-semibold">45 Tablets</span></li>
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_strength">Strength</span><span class="font-semibold">35 mg / tablet</span></li>
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_class">Classification</span><span class="font-semibold text-crimson" data-i18n="non_med">Non-Medicinal Supplement</span></li>
-            </ul>
-            <div class="mt-6 pt-4">
-              <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso hover:bg-crimson text-white text-xs font-bold tracking-[0.18em] uppercase transition" data-i18n="inquire_btn">
-                REQUEST INFORMATION →
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Product 2: 6 ml / 20 mg Vial -->
-        <article class="group bg-white rounded-3xl border border-espresso/10 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
-          <div class="relative aspect-[4/3] bg-cream flex items-center justify-center overflow-hidden">
-            <img id="productImg2" alt="LOTUS 6 ml Vial" class="hidden w-full h-full object-cover transition duration-500 group-hover:scale-105" />
-            <div id="productPlaceholder2" class="flex flex-col items-center justify-center p-8 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-espresso/5 border border-gold/40 flex items-center justify-center mb-3">
-                <svg class="w-8 h-8 text-crimson" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path d="M9 3h6v4l2 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l2-3V3z"></path>
-                  <path d="M9 14h6"></path>
-                </svg>
-              </div>
-              <span class="font-serif text-lg text-espresso font-semibold" data-i18n="p2_title">6 ml Vial · 20 mg</span>
-              <span class="mt-1 text-xs text-espresso/50" data-i18n="upload_hint">Upload product photo in Admin Mode</span>
-            </div>
-            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-crimson text-white text-[10px] font-bold tracking-[0.18em] uppercase shadow-sm">≥ 99% PURITY</span>
-          </div>
-          <div class="p-7 sm:p-8 flex-1 flex flex-col">
-            <h3 class="font-serif text-2xl font-semibold text-espresso" data-i18n="p2_title">6 ml Vial · 20 mg</h3>
-            <p class="mt-2.5 text-sm text-espresso/75 leading-relaxed" data-i18n="p2_desc">
-              Precision liquid vial format crafted for flexible veterinary-guided daily care routines.
-            </p>
-            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-espresso/80 border-t border-espresso/10 pt-5">
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_volume">Volume</span><span class="font-semibold">6 ml</span></li>
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_strength">Strength</span><span class="font-semibold">20 mg</span></li>
-              <li class="flex items-center justify-between"><span class="text-espresso/60" data-i18n="spec_class">Classification</span><span class="font-semibold text-crimson" data-i18n="non_med">Non-Medicinal Supplement</span></li>
-            </ul>
-            <div class="mt-6 pt-4">
-              <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso hover:bg-crimson text-white text-xs font-bold tracking-[0.18em] uppercase transition" data-i18n="inquire_btn">
-                REQUEST INFORMATION →
-              </a>
-            </div>
-          </div>
-        </article>
+      <div class="card">
+        <img data-slot="product2" src="slide2.jpg" alt="6 ml Vial" />
+        <h3>LOTUS 6 ml / 20 mg Vial</h3>
+        <p data-i18n="p2Desc">Precision liquid format for daily veterinary support routines.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== QUALITY & RESEARCH SECTION ===================== -->
-  <section id="quality" class="py-16 sm:py-24 bg-espresso text-pearl relative overflow-hidden">
-    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-xs font-semibold tracking-[0.24em] text-gold uppercase" data-i18n="qual_eyebrow">VERIFIED STANDARDS</span>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-white" data-i18n="qual_heading">Uncompromising Purity &amp; Transparency</h2>
-        <p class="mt-3 text-sm sm:text-base text-pearl/75" data-i18n="qual_sub">
-          Every LOTUS batch is produced under rigorous quality control protocols designed for feline wellness.
-        </p>
-      </div>
-
-      <div id="research" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <div class="p-7 rounded-3xl bg-espresso-light border border-gold/20">
-          <div class="text-3xl font-serif text-gold font-semibold mb-3">≥ 99%</div>
-          <h3 class="text-base font-semibold text-white uppercase tracking-wider" data-i18n="q1_title">High Purity Grade</h3>
-          <p class="mt-2 text-sm text-pearl/70 leading-relaxed" data-i18n="q1_desc">
-            Formulated with ≥ 99% purity raw materials to ensure consistent quality in every tablet and vial.
-          </p>
-        </div>
-        <div class="p-7 rounded-3xl bg-espresso-light border border-gold/20">
-          <div class="text-3xl font-serif text-gold font-semibold mb-3">02</div>
-          <h3 class="text-base font-semibold text-white uppercase tracking-wider" data-i18n="q2_title">Batch Consistency</h3>
-          <p class="mt-2 text-sm text-pearl/70 leading-relaxed" data-i18n="q2_desc">
-            Each production lot is monitored for stability, transparent labeling, and uniform formulation.
-          </p>
-        </div>
-        <div class="p-7 rounded-3xl bg-espresso-light border border-gold/20">
-          <div class="text-3xl font-serif text-gold font-semibold mb-3">03</div>
-          <h3 class="text-base font-semibold text-white uppercase tracking-wider" data-i18n="q3_title">Non-Medicinal Notice</h3>
-          <p class="mt-2 text-sm text-pearl/70 leading-relaxed" data-i18n="q3_desc">
-            Categorized strictly as a veterinary wellness supplement, not a medicinal product.
-          </p>
-        </div>
-      </div>
+  <section id="quality" class="section">
+    <div class="card">
+      <h2 data-i18n="navQuality">QUALITY</h2>
+      <p style="margin-top:8px;" data-i18n="s3Desc">Documented purity checks and clean packaging across every production run.</p>
     </div>
   </section>
 
-  <!-- ===================== CONTACT & FOOTER ===================== -->
-  <footer id="contact" class="bg-cream border-t border-espresso/10 py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-left">
-          <div class="font-serif text-2xl font-semibold text-espresso tracking-wide">LOTUS</div>
-          <p class="text-xs tracking-[0.2em] uppercase text-gold-dark mt-1" data-i18n="brand_tag">FIP SUPPLEMENTS</p>
-        </div>
-        <div class="text-center md:text-right space-y-1">
-          <p class="text-sm font-medium text-espresso">info@lotussupplements.com</p>
-          <p class="text-xs text-espresso/65" data-i18n="disclaimer">Not a medicinal product. For feline wellness supplement use only.</p>
-          <p class="text-[11px] text-espresso/50">© 2026 LOTUS FIP Supplements. All rights reserved.</p>
-        </div>
-      </div>
+  <section id="research" class="section">
+    <div class="card">
+      <h2 data-i18n="navResearch">RESEARCH</h2>
+      <p style="margin-top:8px;" data-i18n="s1Desc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p>
+    </div>
+  </section>
+
+  <footer id="contact" class="section">
+    <div class="card">
+      <h2 data-i18n="navContact">CONTACT</h2>
+      <p style="margin-top:8px;">lotus.dw2yh6grd5.workers.dev</p>
     </div>
   </footer>
 
-  <!-- ===================== ADMIN LOGIN MODAL ===================== -->
-  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-pearl border border-gold/40 shadow-2xl overflow-hidden">
-      <div class="bg-espresso px-6 py-5 text-white flex items-center justify-between">
-        <div>
-          <h3 class="font-serif text-xl font-semibold" data-i18n="admin_login_title">Admin Login</h3>
-          <p class="text-[11px] text-gold tracking-wider uppercase mt-0.5">LOTUS Studio</p>
-        </div>
-        <button id="closeLoginModalBtn" type="button" class="text-pearl/70 hover:text-white p-1.5 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+  <button id="fabUpload" class="fab-upload admin-hidden" type="button">Görsel Yükle</button>
+
+  <!-- Giriş Penceresi -->
+  <div id="loginModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" style="max-width:420px;">
+      <h2>Giriş</h2>
+      <div class="row">
+        <input id="loginUser" type="text" placeholder="Kullanıcı adı" style="width:100%;" />
+        <input id="loginPass" type="password" placeholder="Şifre" style="width:100%;" />
       </div>
-      <form id="adminLoginForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5" for="adminUser">Username</label>
-          <input id="adminUser" type="text" autocomplete="username" required
-            class="w-full px-4 py-2.5 rounded-xl border border-espresso/20 bg-white text-sm text-espresso focus:outline-none focus:border-crimson" placeholder="admin" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5" for="adminPass">Password</label>
-          <input id="adminPass" type="password" autocomplete="current-password" required
-            class="w-full px-4 py-2.5 rounded-xl border border-espresso/20 bg-white text-sm text-espresso focus:outline-none focus:border-crimson" placeholder="••••••••" />
-        </div>
-        <p id="loginError" class="hidden text-xs font-medium text-crimson"></p>
-        <p class="text-[11px] text-espresso/55 bg-cream rounded-xl p-2.5">
-          Default: <strong class="text-espresso">admin</strong> / <strong class="text-espresso">lotus2026</strong>
-        </p>
-        <button type="submit" class="w-full py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs font-bold tracking-[0.18em] uppercase shadow-md transition">
-          LOG IN →
-        </button>
-      </form>
+      <div class="row">
+        <button id="loginSubmit" class="btn primary" type="button">Giriş Yap</button>
+        <button id="loginClose" class="btn" type="button">Kapat</button>
+      </div>
+      <p id="loginErr" style="color:#9e1b24; font-size:13px; margin-top:10px;"></p>
     </div>
   </div>
 
-  <!-- ===================== FLOATING ADMIN DRAWER / PANEL ===================== -->
-  <div id="adminDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-espresso text-pearl shadow-2xl border-l border-gold/30 flex flex-col">
-    <!-- Drawer Header -->
-    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-espresso-light">
-      <div>
-        <h3 class="font-serif text-lg font-semibold text-white flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Admin Media Studio
-        </h3>
-        <p class="text-[11px] text-gold/80">Auto-compressed &amp; saved in your browser</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="adminLogoutBtn" type="button" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-crimson text-white transition">
-          Log Out
-        </button>
-        <button id="closeAdminDrawerBtn" type="button" aria-label="Close Admin Drawer" class="p-1.5 rounded-lg text-pearl/70 hover:text-white hover:bg-white/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Drawer Scrollable Content -->
-    <div class="flex-1 overflow-y-auto admin-scroll p-5 space-y-5">
-
-      <!-- Logo Size Slider -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-gold/25">
-        <div class="flex items-center justify-between mb-2">
-          <label for="logoSizeSlider" class="text-xs font-bold uppercase tracking-wider text-gold">Header Logo Size</label>
-          <span id="logoSizeValue" class="text-xs font-semibold text-white bg-crimson/80 px-2.5 py-0.5 rounded-full">64 px</span>
-        </div>
-        <input id="logoSizeSlider" type="range" min="40" max="140" value="64" class="w-full accent-gold cursor-pointer" />
+  <!-- Yönetim Penceresi -->
+  <div id="studioModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <h2>Görsel ve Logo Yönetimi</h2>
+      <div class="row">
+        <label for="logoSizeRange" style="font-family:system-ui,sans-serif;font-size:13px;">
+          Logo Yüksekliği: <strong id="logoSizeLabel">72px</strong>
+        </label>
+        <input id="logoSizeRange" type="range" min="44" max="150" value="72" style="flex:1;min-width:180px;" />
       </div>
 
-      <!-- Dedicated Upload Boxes container (rendered dynamically via JS) -->
-      <div id="uploadBoxesContainer" class="space-y-4"></div>
-
-      <!-- Password Change -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gold">Change Admin Password</h4>
-        <div class="flex gap-2">
-          <input id="newPasswordInput" type="password" placeholder="New password"
-            class="flex-1 px-3 py-2 rounded-xl bg-espresso border border-white/20 text-xs text-white focus:outline-none focus:border-gold" />
-          <button id="savePasswordBtn" type="button" class="px-4 py-2 rounded-xl bg-gold text-espresso text-xs font-bold hover:bg-white transition">
-            Save
-          </button>
-        </div>
+      <div class="modal-grid">
+        <label class="drop-box" data-target="logo">Logo<input type="file" accept="image/*" hidden /><img data-preview="logo" src="logo.PNG" alt="" /></label>
+        <label class="drop-box" data-target="slide1">Slayt 1<input type="file" accept="image/*" hidden /><img data-preview="slide1" src="slide1.jpg" alt="" /></label>
+        <label class="drop-box" data-target="slide2">Slayt 2<input type="file" accept="image/*" hidden /><img data-preview="slide2" src="slide2.jpg" alt="" /></label>
+        <label class="drop-box" data-target="slide3">Slayt 3<input type="file" accept="image/*" hidden /><img data-preview="slide3" src="slide3.jpg" alt="" /></label>
+        <label class="drop-box" data-target="product1">Ürün 1<input type="file" accept="image/*" hidden /><img data-preview="product1" src="slide1.jpg" alt="" /></label>
+        <label class="drop-box" data-target="product2">Ürün 2<input type="file" accept="image/*" hidden /><img data-preview="product2" src="slide2.jpg" alt="" /></label>
       </div>
 
-      <!-- Backup Export / Import -->
-      <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-gold">Backup &amp; Restore</h4>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="exportJsonBtn" type="button" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
-            Export JSON
-          </button>
-          <label class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white text-center cursor-pointer transition">
-            Import JSON
-            <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
-          </label>
-        </div>
-        <p class="text-[11px] text-pearl/60 leading-relaxed">
-          Tip: Images are stored locally in this browser. Export a JSON backup anytime to move your setup to another device.
-        </p>
+      <div class="row">
+        <button id="resetMediaBtn" class="btn" type="button">Varsayılana Dön</button>
+        <button id="logoutBtn" class="btn" type="button">Çıkış Yap</button>
+        <button id="studioClose" class="btn primary" type="button">Kapat</button>
       </div>
     </div>
   </div>
-
-  <!-- Floating reopen pill when logged in and drawer is closed -->
-  <button id="adminFloatingPill" type="button"
-    class="hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white text-xs font-bold tracking-wider uppercase shadow-2xl border border-gold/50 transition">
-    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-    </svg>
-    Upload Images
-  </button>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full bg-espresso text-white border border-gold/50 text-xs font-semibold shadow-2xl"></div>
 
   <script>
-    // ===================== STATE & CONSTANTS =====================
-    const STORAGE_KEY = 'lotus_fip_studio_data_v1';
-    const AUTH_KEY = 'lotus_fip_admin_logged_in';
-
-    const DEFAULT_STATE = {
-      lang: 'en',
-      adminPass: 'lotus2026',
-      logoSize: 64,
-      images: {
-        logo: null,
-        slide1: null,
-        slide2: null,
-        slide3: null,
-        product1: null,
-        product2: null
-      },
-      sizes: {}
-    };
-
-    const UPLOAD_SLOTS = [
-      { key: 'logo', label: '1. Brand Logo (Header)', hint: 'PNG / SVG recommended (transparent)', maxW: 600 },
-      { key: 'slide1', label: '2. Slide 1 Background', hint: 'Hero slide 1 (landscape JPG/PNG)', maxW: 1600 },
-      { key: 'slide2', label: '3. Slide 2 Background', hint: 'Hero slide 2 (landscape JPG/PNG)', maxW: 1600 },
-      { key: 'slide3', label: '4. Slide 3 Background', hint: 'Hero slide 3 (landscape JPG/PNG)', maxW: 1600 },
-      { key: 'product1', label: '5. Product 1 (45 Tablets)', hint: 'Product card photo', maxW: 900 },
-      { key: 'product2', label: '6. Product 2 (6 ml Vial)', hint: 'Product card photo', maxW: 900 },
-    ];
-
     const I18N = {
       en: {
-        nav_products: 'PRODUCTS', nav_quality: 'QUALITY', nav_home: 'HOME', nav_research: 'RESEARCH', nav_contact: 'CONTACT',
-        s1_eyebrow: '01 / BRAND VISION & PURITY',
-        s1_title: 'PURITY AT THE CORE OF FELINE CARE',
-        s1_subtitle: 'LOTUS FIP SUPPLEMENTS',
-        s1_desc: 'Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement.',
-        s1_badge1: '≥ 99% PURITY', s1_badge2: 'NOT A MEDICINAL PRODUCT', s1_cta: 'DISCOVER LOTUS',
-        s2_eyebrow: '02 / FORMATS & DAILY USE',
-        s2_title: 'TABLETS OR 6 ML VIAL FOR EASY ROUTINES',
-        s2_subtitle: 'TWO TAILORED FORMATS',
-        s2_desc: "Choose 45 tablets (35 mg each) or a 6 ml (20 mg) vial to fit your cat's daily care routine.",
-        s2_badge1: '45 TABLETS · 35 MG', s2_badge2: '6 ML · 20 MG VIAL', s2_cta: 'COMPARE FORMATS',
-        s3_eyebrow: '03 / QUALITY & TRANSPARENCY',
-        s3_title: 'CONSISTENT QUALITY IN EVERY BATCH',
-        s3_subtitle: 'VERIFIED STANDARDS',
-        s3_desc: 'Crafted under strict quality controls with transparent labeling and batch consistency.',
-        s3_badge1: 'BATCH VERIFIED', s3_badge2: 'LAB TESTED', s3_cta: 'VIEW QUALITY',
-        prod_eyebrow: 'TAILORED FELINE WELLNESS', prod_heading: 'Our Two Precision Formats',
-        prod_sub: 'Designed for consistent daily routines with transparent purity standards.',
-        p1_title: '45 Tablets · 35 mg',
-        p1_desc: 'Convenient tablet format with 35 mg per tablet, designed for structured daily feline wellness routines.',
-        p2_title: '6 ml Vial · 20 mg',
-        p2_desc: 'Precision liquid vial format crafted for flexible veterinary-guided daily care routines.',
-        upload_hint: 'Upload product photo in Admin Mode',
-        spec_count: 'Count', spec_volume: 'Volume', spec_strength: 'Strength', spec_class: 'Classification',
-        non_med: 'Non-Medicinal Supplement', inquire_btn: 'REQUEST INFORMATION →',
-        qual_eyebrow: 'VERIFIED STANDARDS', qual_heading: 'Uncompromising Purity & Transparency',
-        qual_sub: 'Every LOTUS batch is produced under rigorous quality control protocols designed for feline wellness.',
-        q1_title: 'High Purity Grade', q1_desc: 'Formulated with ≥ 99% purity raw materials to ensure consistent quality in every tablet and vial.',
-        q2_title: 'Batch Consistency', q2_desc: 'Each production lot is monitored for stability, transparent labeling, and uniform formulation.',
-        q3_title: 'Non-Medicinal Notice', q3_desc: 'Categorized strictly as a veterinary wellness supplement, not a medicinal product.',
-        brand_tag: 'FIP SUPPLEMENTS',
-        disclaimer: 'Not a medicinal product. For feline wellness supplement use only.',
-        admin_login_title: 'Admin Login'
+        navProducts: "PRODUCTS", navQuality: "QUALITY", navHome: "HOME", navResearch: "RESEARCH", navContact: "CONTACT",
+        s1Eyebrow: "01 / BRAND VISION & PURITY", s1Title: "PURITY AT THE CORE OF FELINE CARE",
+        s1Desc: "Formulated with ≥ 99% purity for feline wellness as a non-medicinal veterinary supplement.",
+        s2Eyebrow: "02 / FORMATS & DAILY USE", s2Title: "TABLETS OR 6 ML VIAL",
+        s2Desc: "Two tailored formats designed for consistent daily feline care routines.",
+        s3Eyebrow: "03 / QUALITY & TRANSPARENCY", s3Title: "VERIFIED BATCH STANDARDS",
+        s3Desc: "Documented purity checks and clean packaging across every production run.",
+        pillPurity: "≥ 99% PURITY", pillNonMed: "NOT A MEDICINAL PRODUCT", pillBatch: "BATCH VERIFIED",
+        ctaDiscover: "DISCOVER LOTUS →", ctaCompare: "COMPARE FORMATS →", ctaQuality: "QUALITY STANDARDS →",
+        p1Desc: "35 mg per tablet · Non-medicinal feline wellness supplement.",
+        p2Desc: "Precision liquid format for daily veterinary support routines."
       },
       tr: {
-        nav_products: 'ÜRÜNLER', nav_quality: 'KALİTE', nav_home: 'ANA SAYFA', nav_research: 'ARAŞTIRMA', nav_contact: 'İLETİŞİM',
-        s1_eyebrow: '01 / MARKA VİZYONU & SAFLIK',
-        s1_title: 'KEDİ BAKIMININ MERKEZİNDE SAFLIK',
-        s1_subtitle: 'LOTUS FIP TAKVİYELERİ',
-        s1_desc: 'Tıbbi ürün olmayan veteriner takviyesi olarak kedi sağlığı için ≥ %99 saflıkta formüle edildi.',
-        s1_badge1: '≥ %99 SAFLIK', s1_badge2: 'TIBBİ ÜRÜN DEĞİLDİR', s1_cta: 'LOTUS’U KEŞFET',
-        s2_eyebrow: '02 / FORMLAR & GÜNLÜK KULLANIM',
-        s2_title: 'KOLAY RUTİNLER İÇİN TABLET VEYA 6 ML FLAKON',
-        s2_subtitle: 'İKİ ÖZEL FORM',
-        s2_desc: 'Kedinizin günlük bakım rutinine uygun 45 tablet (35 mg) veya 6 ml (20 mg) flakon seçin.',
-        s2_badge1: '45 TABLET · 35 MG', s2_badge2: '6 ML · 20 MG FLAKON', s2_cta: 'FORMLARI KARŞILAŞTIR',
-        s3_eyebrow: '03 / KALİTE & ŞEFFAFLIK',
-        s3_title: 'HER SERİDE TUTARLI KALİTE',
-        s3_subtitle: 'DOĞRULANMIŞ STANDARTLAR',
-        s3_desc: 'Şeffaf etiketleme ve seri tutarlılığı ile sıkı kalite kontrolleri altında üretildi.',
-        s3_badge1: 'SERİ DOĞRULAMALI', s3_badge2: 'LABORATUVAR TESTLİ', s3_cta: 'KALİTEYİ İNCELE',
-        prod_eyebrow: 'KEDİ SAĞLIĞINA ÖZEL', prod_heading: 'İki Hassas Formumuz',
-        prod_sub: 'Şeffaf saflık standartlarıyla tutarlı günlük rutinler için tasarlandı.',
-        p1_title: '45 Tablet · 35 mg',
-        p1_desc: 'Düzenli günlük kedi bakım rutinleri için tablet başına 35 mg içeren pratik tablet formu.',
-        p2_title: '6 ml Flakon · 20 mg',
-        p2_desc: 'Esnek günlük bakım rutinleri için hazırlanmış hassas sıvı flakon formu.',
-        upload_hint: 'Admin modundan ürün fotoğrafı yükleyin',
-        spec_count: 'Adet', spec_volume: 'Hacim', spec_strength: 'İçerik', spec_class: 'Sınıf',
-        non_med: 'Tıbbi Olmayan Takviye', inquire_btn: 'BİLGİ TALEP ET →',
-        qual_eyebrow: 'DOĞRULANMIŞ STANDARTLAR', qual_heading: 'Ödün Vermeyen Saflık ve Şeffaflık',
-        qual_sub: 'Her LOTUS serisi kedi sağlığı için sıkı kalite kontrol protokolleriyle üretilir.',
-        q1_title: 'Yüksek Saflık Derecesi', q1_desc: 'Her tablet ve flakonda tutarlı kalite için ≥ %99 saflıkta ham maddelerle formüle edildi.',
-        q2_title: 'Seri Tutarlılığı', q2_desc: 'Her üretim serisi stabilite, şeffaf etiketleme ve standart formülasyon açısından izlenir.',
-        q3_title: 'Tıbbi Ürün Değildir', q3_desc: 'Yalnızca veteriner sağlık takviyesi olarak sınıflandırılır, tıbbi bir ürün değildir.',
-        brand_tag: 'FIP TAKVİYELERİ',
-        disclaimer: 'Tıbbi ürün değildir. Yalnızca kedi sağlığı takviyesi olarak kullanım içindir.',
-        admin_login_title: 'Admin Girişi'
+        navProducts: "ÜRÜNLER", navQuality: "KALİTE", navHome: "ANA SAYFA", navResearch: "ARAŞTIRMA", navContact: "İLETİŞİM",
+        s1Eyebrow: "01 / MARKA VİZYONU VE SAFLIK", s1Title: "KEDİ BAKIMININ MERKEZİNDE SAFLIK",
+        s1Desc: "Kedi sağlığı için ≥ %99 saflıkta formüle edilmiş, tıbbi ürün olmayan veteriner takviyesi.",
+        s2Eyebrow: "02 / FORMLAR VE GÜNLÜK KULLANIM", s2Title: "TABLET VEYA 6 ML FLAKON",
+        s2Desc: "Düzenli günlük bakım rutinleri için iki özel form.",
+        s3Eyebrow: "03 / KALİTE VE ŞEFFAFLIK", s3Title: "DOĞRULANMIŞ SERİ STANDARTLARI",
+        s3Desc: "Her üretim serisinde kayıtlı saflık kontrolleri ve temiz ambalaj.",
+        pillPurity: "≥ %99 SAFLIK", pillNonMed: "TIBBİ ÜRÜN DEĞİLDİR", pillBatch: "SERİ DOĞRULAMALI",
+        ctaDiscover: "LOTUS'U KEŞFET →", ctaCompare: "FORMLARI KARŞILAŞTIR →", ctaQuality: "KALİTE STANDARTLARI →",
+        p1Desc: "Tablet başına 35 mg · Tıbbi ürün olmayan kedi destek takviyesi.",
+        p2Desc: "Günlük veteriner destek rutinleri için hassas sıvı form."
       }
     };
 
-    let state = loadState();
-    let currentSlide = 0;
-    let slideTimer = null;
+    const STORAGE_KEY = "lotus_media_v2";
+    const AUTH_KEY = "lotus_auth_v1";
+    const defaults = {
+      logo: "logo.PNG",
+      slide1: "slide1.jpg",
+      slide2: "slide2.jpg",
+      slide3: "slide3.jpg",
+      product1: "slide1.jpg",
+      product2: "slide2.jpg",
+      logoHeight: 72
+    };
 
-    // ===================== STORAGE HELPERS =====================
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
-          ...parsed,
-          images: { ...DEFAULT_STATE.images, ...(parsed.images || {}) },
-          sizes: { ...(parsed.sizes || {}) }
-        };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
+      try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...defaults }; }
     }
+    let state = loadState();
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        return true;
-      } catch (e) {
-        showToast('Storage full! Try a smaller image or reset unused slots.');
-        return false;
-      }
-    }
-
-    function isLoggedIn() {
-      return localStorage.getItem(AUTH_KEY) === 'true';
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      el.classList.add('toast-animate');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
-
-    // ===================== CLIENT-SIDE IMAGE COMPRESSION =====================
-    function compressImage(file, maxWidth = 1400, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Could not read file'));
-        reader.onload = (ev) => {
-          const isPngOrSvg = file.type === 'image/png' || file.type === 'image/svg+xml';
-          if (file.type === 'image/svg+xml') {
-            resolve(ev.target.result);
-            return;
-          }
-          const img = new Image();
-          img.onerror = () => reject(new Error('Invalid image'));
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            // Preserve transparency for PNG logo; otherwise compress as JPEG
-            const outType = isPngOrSvg && w <= 700 ? 'image/png' : 'image/jpeg';
-            const dataUrl = outType === 'image/png'
-              ? canvas.toDataURL('image/png')
-              : canvas.toDataURL('image/jpeg', quality);
-            resolve(dataUrl);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+    function applyMedia() {
+      document.documentElement.style.setProperty("--logo-h", state.logoHeight + "px");
+      document.getElementById("logoSizeRange").value = state.logoHeight;
+      document.getElementById("logoSizeLabel").textContent = state.logoHeight + "px";
+      document.getElementById("siteLogo").src = state.logo;
+      document.querySelectorAll("[data-slot]").forEach((el) => {
+        const key = el.getAttribute("data-slot");
+        if (state[key]) el.src = state[key];
+      });
+      document.querySelectorAll("[data-preview]").forEach((el) => {
+        const key = el.getAttribute("data-preview");
+        if (state[key]) el.src = state[key];
       });
     }
 
-    function formatBytes(dataUrl) {
-      if (!dataUrl) return '';
-      const bytes = Math.round((dataUrl.length * 3) / 4);
-      if (bytes < 1024) return bytes + ' B';
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
-
-    // ===================== RENDERING =====================
-    function renderLogo() {
-      const container = document.getElementById('headerLogoContainer');
-      const size = Number(state.logoSize) || 64;
-      if (state.images.logo) {
-        container.innerHTML = `<img src="${state.images.logo}" alt="LOTUS Logo" style="height:${size}px; width:auto; max-width:260px;" class="object-contain transition-all duration-200" />`;
-      } else {
-        // Crisp built-in default SVG / Typographic Lotus Logo
-        container.innerHTML = `
-          <div class="flex flex-col items-center justify-center leading-none" style="transform: scale(${(size / 64).toFixed(2)}); transform-origin: center;">
-            <svg width="36" height="22" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
-              <path d="M32 4C28 12 27 21 32 30C37 21 36 12 32 4Z" fill="#9E1B5E"/>
-              <path d="M32 30C24 24 19 16 17 8C23 13 28 20 32 30Z" fill="#B82972"/>
-              <path d="M32 30C40 24 45 16 47 8C41 13 36 20 32 30Z" fill="#B82972"/>
-              <path d="M32 30C20 27 11 21 7 15C15 17 24 22 32 30Z" fill="#D8BA85"/>
-              <path d="M32 30C44 27 53 21 57 15C49 17 40 22 32 30Z" fill="#D8BA85"/>
-            </svg>
-            <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.22em] text-espresso">LOTUS</span>
-          </div>`;
-      }
-      const slider = document.getElementById('logoSizeSlider');
-      const val = document.getElementById('logoSizeValue');
-      if (slider) slider.value = size;
-      if (val) val.textContent = size + ' px';
-    }
-
-    function renderSlidesAndProducts() {
-      // Slides
-      ['slide1', 'slide2', 'slide3'].forEach((key, idx) => {
-        const bgEl = document.getElementById('slideBg' + idx);
-        if (!bgEl) return;
-        if (state.images[key]) {
-          bgEl.style.backgroundImage = `url('${state.images[key]}')`;
-        } else {
-          const gradients = [
-            'radial-gradient(circle at 75% 45%, rgba(216,186,133,0.18), rgba(31,22,16,0.96) 65%)',
-            'radial-gradient(circle at 75% 45%, rgba(139,30,36,0.28), rgba(31,22,16,0.96) 65%)',
-            'radial-gradient(circle at 75% 45%, rgba(216,186,133,0.22), rgba(31,22,16,0.96) 65%)'
-          ];
-          bgEl.style.backgroundImage = gradients[idx];
-        }
-      });
-
-      // Products
-      [
-        { key: 'product1', img: 'productImg1', ph: 'productPlaceholder1' },
-        { key: 'product2', img: 'productImg2', ph: 'productPlaceholder2' }
-      ].forEach(({ key, img, ph }) => {
-        const imgEl = document.getElementById(img);
-        const phEl = document.getElementById(ph);
-        if (state.images[key]) {
-          imgEl.src = state.images[key];
-          imgEl.classList.remove('hidden');
-          phEl.classList.add('hidden');
-        } else {
-          imgEl.classList.add('hidden');
-          phEl.classList.remove('hidden');
-        }
-      });
-    }
-
-    function applyLanguage(lang) {
-      state.lang = lang;
+    function setLang(lang) {
       const dict = I18N[lang] || I18N.en;
-      document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const k = el.getAttribute('data-i18n');
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
         if (dict[k]) el.textContent = dict[k];
       });
-      const enBtn = document.getElementById('langEnBtn');
-      const trBtn = document.getElementById('langTrBtn');
-      if (lang === 'en') {
-        enBtn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-crimson text-white shadow';
-        trBtn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-espresso/70 hover:text-espresso';
-      } else {
-        trBtn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-crimson text-white shadow';
-        enBtn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-espresso/70 hover:text-espresso';
-      }
-      saveState();
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnTr").classList.toggle("active", lang === "tr");
     }
 
-    function renderUploadBoxes() {
-      const container = document.getElementById('uploadBoxesContainer');
-      if (!container) return;
-      container.innerHTML = UPLOAD_SLOTS.map((slot) => {
-        const dataUrl = state.images[slot.key];
-        const sizeBadge = dataUrl ? formatBytes(dataUrl) : 'Default';
-        return `
-          <div class="upload-dropzone p-3.5 rounded-2xl bg-white/5 border border-dashed border-gold/40 transition" data-slot="${slot.key}">
-            <div class="flex items-start gap-3">
-              <div class="w-16 h-16 rounded-xl bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center shrink-0">
-                ${dataUrl
-                  ? `<img src="${dataUrl}" alt="${slot.label}" class="w-full h-full object-cover" />`
-                  : `<svg class="w-6 h-6 text-gold/50" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
-                }
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-white truncate">${slot.label}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${dataUrl ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-pearl/60'}">${sizeBadge}</span>
-                </div>
-                <p class="text-[11px] text-pearl/60 mt-0.5">${slot.hint}</p>
-                <div class="mt-2.5 flex items-center gap-2">
-                  <label class="px-3 py-1.5 rounded-full bg-gold hover:bg-white text-espresso text-[11px] font-bold cursor-pointer transition">
-                    ${dataUrl ? 'Change' : 'Upload'}
-                    <input type="file" accept="image/*" class="hidden slot-file-input" data-slot="${slot.key}" data-maxw="${slot.maxW}" />
-                  </label>
-                  ${dataUrl ? `<button type="button" class="reset-slot-btn px-3 py-1.5 rounded-full bg-white/10 hover:bg-crimson text-white text-[11px] font-semibold transition" data-slot="${slot.key}">Reset</button>` : ''}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+    // Carousel
+    let currentSlide = 0;
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = [...document.querySelectorAll(".dot")];
+    function showSlide(idx) {
+      currentSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+      document.getElementById("slideCounter").textContent = `SLIDE 0${currentSlide + 1} / 03`;
+    }
+    document.getElementById("prevSlide").onclick = () => showSlide(currentSlide - 1);
+    document.getElementById("nextSlide").onclick = () => showSlide(currentSlide + 1);
+    dots.forEach((d) => d.onclick = () => showSlide(Number(d.dataset.go)));
 
-      // Attach file input & drag/drop listeners
-      container.querySelectorAll('.slot-file-input').forEach((input) => {
-        input.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          await handleImageUpload(input.dataset.slot, file, Number(input.dataset.maxw));
-        });
-      });
+    // Gizli giriş kontrolü
+    const loginModal = document.getElementById("loginModal");
+    const studioModal = document.getElementById("studioModal");
+    const adminBadgeBtn = document.getElementById("adminBadgeBtn");
+    const fabUpload = document.getElementById("fabUpload");
 
-      container.querySelectorAll('.reset-slot-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.images[btn.dataset.slot] = null;
-          saveState();
-          renderLogo();
-          renderSlidesAndProducts();
-          renderUploadBoxes();
-          showToast('Image reset to default.');
-        });
-      });
-
-      container.querySelectorAll('.upload-dropzone').forEach((zone) => {
-        const slotKey = zone.dataset.slot;
-        const slotMeta = UPLOAD_SLOTS.find((s) => s.key === slotKey);
-        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
-        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-        zone.addEventListener('drop', async (e) => {
-          e.preventDefault();
-          zone.classList.remove('dragover');
-          const file = e.dataTransfer?.files?.[0];
-          if (file && file.type.startsWith('image/')) {
-            await handleImageUpload(slotKey, file, slotMeta?.maxW || 1400);
-          }
-        });
-      });
+    function syncAuthUI() {
+      const logged = sessionStorage.getItem(AUTH_KEY) === "1";
+      adminBadgeBtn.classList.toggle("admin-hidden", !logged);
+      fabUpload.classList.toggle("admin-hidden", !logged);
     }
 
-    async function handleImageUpload(slotKey, file, maxW) {
-      try {
-        showToast('Optimizing image…');
-        const compressed = await compressImage(file, maxW, 0.82);
-        state.images[slotKey] = compressed;
-        if (saveState()) {
-          renderLogo();
-          renderSlidesAndProducts();
-          renderUploadBoxes();
-          showToast('Saved! Preview updated.');
-        }
-      } catch (err) {
-        showToast('Could not process this image file.');
-      }
+    function openEntry() {
+      if (sessionStorage.getItem(AUTH_KEY) === "1") studioModal.classList.add("open");
+      else loginModal.classList.add("open");
     }
 
-    // ===================== CAROUSEL =====================
-    function goToSlide(index) {
-      const slides = document.querySelectorAll('.hero-slide');
-      const dots = document.querySelectorAll('.hero-dot');
-      currentSlide = (index + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-      dots.forEach((d, i) => {
-        if (i === currentSlide) {
-          d.className = 'hero-dot w-6 h-2 rounded-full bg-gold transition-all';
-        } else {
-          d.className = 'hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all';
-        }
-      });
-      document.getElementById('slideCounter').textContent = `SLIDE 0${currentSlide + 1} / 03`;
-      restartAutoSlide();
-    }
-
-    function restartAutoSlide() {
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 7000);
-    }
-
-    // ===================== ADMIN UI =====================
-    function updateAdminUI() {
-      const logged = isLoggedIn();
-      const label = document.getElementById('adminBtnLabel');
-      const pill = document.getElementById('adminFloatingPill');
-      label.textContent = logged ? 'Admin ✓' : 'Admin';
-      pill.classList.toggle('hidden', !logged);
-    }
-
-    function openAdminDrawer() {
-      document.getElementById('adminDrawer').classList.remove('hidden');
-      renderUploadBoxes();
-    }
-
-    // ===================== INIT & EVENTS =====================
-    document.addEventListener('DOMContentLoaded', () => {
-      renderLogo();
-      renderSlidesAndProducts();
-      applyLanguage(state.lang || 'en');
-      updateAdminUI();
-      restartAutoSlide();
-
-      // Language buttons
-      document.getElementById('langEnBtn').addEventListener('click', () => applyLanguage('en'));
-      document.getElementById('langTrBtn').addEventListener('click', () => applyLanguage('tr'));
-
-      // Mobile menu
-      const mobileMenu = document.getElementById('mobileMenu');
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-      // Carousel controls
-      document.getElementById('prevSlideBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
-      document.getElementById('nextSlideBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
-      document.querySelectorAll('.hero-dot').forEach((d) => d.addEventListener('click', () => goToSlide(Number(d.dataset.goto))));
-
-      // Admin login / drawer
-      const loginModal = document.getElementById('adminLoginModal');
-      document.getElementById('adminToggleBtn').addEventListener('click', () => {
-        if (isLoggedIn()) openAdminDrawer();
-        else loginModal.classList.remove('hidden');
-      });
-      document.getElementById('adminFloatingPill').addEventListener('click', openAdminDrawer);
-      document.getElementById('closeLoginModalBtn').addEventListener('click', () => loginModal.classList.add('hidden'));
-      document.getElementById('closeAdminDrawerBtn').addEventListener('click', () => document.getElementById('adminDrawer').classList.add('hidden'));
-
-      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const u = document.getElementById('adminUser').value.trim();
-        const p = document.getElementById('adminPass').value;
-        const err = document.getElementById('loginError');
-        if (u === 'admin' && p === (state.adminPass || 'lotus2026')) {
-          localStorage.setItem(AUTH_KEY, 'true');
-          err.classList.add('hidden');
-          loginModal.classList.add('hidden');
-          updateAdminUI();
-          openAdminDrawer();
-          showToast('Welcome to Admin Media Studio!');
-        } else {
-          err.textContent = 'Invalid username or password.';
-          err.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
-        localStorage.removeItem(AUTH_KEY);
-        document.getElementById('adminDrawer').classList.add('hidden');
-        updateAdminUI();
-        showToast('Logged out.');
-      });
-
-      // Logo Size slider
-      document.getElementById('logoSizeSlider').addEventListener('input', (e) => {
-        state.logoSize = Number(e.target.value);
-        renderLogo();
-        saveState();
-      });
-
-      // Change password
-      document.getElementById('savePasswordBtn').addEventListener('click', () => {
-        const val = document.getElementById('newPasswordInput').value.trim();
-        if (val.length < 4) {
-          showToast('Password must be at least 4 characters.');
-          return;
-        }
-        state.adminPass = val;
-        saveState();
-        document.getElementById('newPasswordInput').value = '';
-        showToast('Admin password updated!');
-      });
-
-      // Export JSON
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'lotus-site-backup.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Backup JSON downloaded.');
-      });
-
-      // Import JSON
-      document.getElementById('importJsonInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            state = {
-              ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
-              ...imported,
-              images: { ...DEFAULT_STATE.images, ...(imported.images || {}) }
-            };
-            saveState();
-            renderLogo();
-            renderSlidesAndProducts();
-            applyLanguage(state.lang || 'en');
-            renderUploadBoxes();
-            showToast('Backup restored successfully!');
-          } catch (err) {
-            showToast('Invalid JSON backup file.');
-          }
-        };
-        reader.readAsText(file);
-      });
+    if (location.hash === "#admin") openEntry();
+    window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.altKey && e.key.toLowerCase() === "a") openEntry();
     });
+
+    adminBadgeBtn.onclick = () => studioModal.classList.add("open");
+    fabUpload.onclick = () => studioModal.classList.add("open");
+    document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
+    document.getElementById("studioClose").onclick = () => studioModal.classList.remove("open");
+
+    document.getElementById("loginSubmit").onclick = () => {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (u === "admin" && p === "lotus2026") {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("loginErr").textContent = "";
+        loginModal.classList.remove("open");
+        syncAuthUI();
+        studioModal.classList.add("open");
+      } else {
+        document.getElementById("loginErr").textContent = "Bilgiler hatalı.";
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      studioModal.classList.remove("open");
+      syncAuthUI();
+    };
+
+    document.getElementById("logoSizeRange").oninput = (e) => {
+      state.logoHeight = Number(e.target.value);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyMedia();
+    };
+
+    document.querySelectorAll(".drop-box input[type='file']").forEach((input) => {
+      input.onchange = () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const target = input.closest(".drop-box").dataset.target;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state[target] = reader.result;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          applyMedia();
+        };
+        reader.readAsDataURL(file);
+      };
+    });
+
+    document.getElementById("resetMediaBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...defaults };
+      applyMedia();
+    };
+
+    document.getElementById("btnEn").onclick = () => setLang("en");
+    document.getElementById("btnTr").onclick = () => setLang("tr");
+
+    applyMedia();
+    syncAuthUI();
   </script>
 </body>
 </html>

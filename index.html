@@ -14,7 +14,7 @@
       --gold: #c69f56;
       --crimson: #7a1c23;
       --line: rgba(33,22,17,.12);
-      --logo-h: 58px;
+      --logo-h: 56px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -25,28 +25,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* İnce, lüks ve sabit üst bar */
+    /* Üst Bar */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(247,243,236,.94);
+      background: rgba(247,243,236,.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .nav-wrap {
       max-width: 1320px; margin: 0 auto;
-      height: 74px; padding: 0 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      height: 70px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
     .brand-slot {
-      position: relative;
-      display: inline-flex; align-items: center; height: 60px; flex-shrink: 0;
+      position: relative; display: inline-flex; align-items: center;
+      height: 58px; flex-shrink: 0;
     }
     .brand-slot img {
-      height: var(--logo-h); max-height: 64px; width: auto; max-width: 220px;
+      height: var(--logo-h); max-height: 60px; width: auto; max-width: 210px;
       object-fit: contain; display: block;
     }
     .menu-row {
-      display: flex; align-items: center; gap: 28px;
+      display: flex; align-items: center; gap: 26px;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
     }
@@ -71,20 +71,21 @@
     .admin-bar {
       display: none; background: var(--espresso); color: #f5ead4;
       border-bottom: 1px solid rgba(198,159,86,.35);
-      padding: 9px 24px; font-family: system-ui, sans-serif; font-size: 12px;
+      padding: 10px 24px; font-family: system-ui, sans-serif; font-size: 12px;
     }
     body.is-admin .admin-bar { display: block; }
     .admin-bar-inner {
       max-width: 1320px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .admin-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .admin-bar button, .admin-bar select {
-      padding: 6px 12px; border-radius: 7px; border: 1px solid rgba(245,234,212,.28);
-      background: rgba(255,255,255,.08); color: #fff; font-size: 12px; cursor: pointer;
+    .admin-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .admin-bar button, .admin-bar input[type="text"] {
+      padding: 6px 11px; border-radius: 7px; border: 1px solid rgba(245,234,212,.28);
+      background: rgba(255,255,255,.08); color: #fff; font-size: 12px;
     }
-    .admin-bar select option { color: #170f0b; }
+    .admin-bar button { cursor: pointer; }
     .admin-bar button.primary { background: var(--crimson); border-color: var(--crimson); font-weight: 600; }
+    .admin-bar input::placeholder { color: rgba(245,234,212,.6); }
 
     .edit-overlay {
       display: none; position: absolute; inset: 0; z-index: 8;
@@ -94,7 +95,7 @@
     }
     body.is-admin .edit-overlay { display: flex; }
 
-    /* Hero + Çakışmasız Dış Kontrol Barı */
+    /* Swipe Hero (Oksız, Bilgilendirmesiz) */
     .hero-shell {
       max-width: 1320px; margin: 22px auto 0; padding: 0 24px;
     }
@@ -103,55 +104,73 @@
       border-radius: 20px; overflow: hidden;
       border: 1px solid rgba(198,159,86,.28);
       box-shadow: 0 24px 60px rgba(23,15,11,.14);
+      touch-action: pan-y;
+      user-select: none;
     }
-    .slide { display: none; width: 100%; }
+    .slide { display: none; position: relative; width: 100%; }
     .slide.active { display: block; }
     .slide img {
-      width: 100%; aspect-ratio: 16 / 8; max-height: 70vh;
-      object-fit: cover; display: block;
+      width: 100%; aspect-ratio: 16 / 8; max-height: 74vh;
+      object-fit: cover; display: block; pointer-events: none;
     }
 
-    /* Çift ok çakışmasını önlemek için kontrol barı görselin altında */
-    .hero-controls {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 12px 18px; background: #140d09; color: #f5ead4;
-      border-top: 1px solid rgba(198,159,86,.22);
-      font-family: system-ui, sans-serif; font-size: 12px;
+    /* Sürüklenebilir Bağlantı Butonu */
+    .hotspot-btn {
+      position: absolute; z-index: 12;
+      transform: translate(-50%, -50%);
+      padding: 11px 22px; border-radius: 999px;
+      background: rgba(122,28,35,.94); color: #fff;
+      border: 1px solid rgba(246,231,198,.55);
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      white-space: nowrap;
+      touch-action: none;
     }
-    .ctrl-group { display: flex; align-items: center; gap: 10px; }
-    .ctrl-btn {
-      width: 36px; height: 36px; border-radius: 999px;
-      border: 1px solid rgba(198,159,86,.45); background: transparent;
-      color: #f5ead4; font-size: 18px; cursor: pointer;
+    body.is-admin .hotspot-btn {
+      outline: 2px dashed var(--gold);
+      cursor: grab;
     }
-    .ctrl-btn:hover { background: var(--crimson); border-color: var(--crimson); }
-    .dots { display: flex; align-items: center; gap: 7px; }
+    body.is-admin .hotspot-btn:active { cursor: grabbing; }
+
+    .dots {
+      position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 14;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(20,12,9,.48); padding: 6px 12px; border-radius: 999px;
+    }
     .dot {
       width: 9px; height: 9px; border-radius: 999px; border: 0;
-      background: rgba(245,234,212,.3); cursor: pointer;
+      background: rgba(245,234,212,.38); cursor: pointer;
     }
     .dot.active { width: 24px; background: var(--gold); }
-    .slide-actions-admin { display: none; gap: 8px; }
-    body.is-admin .slide-actions-admin { display: flex; }
 
-    /* TR/EN Dil Bandı (resim içi İngilizce yazıya alternatif temiz şerit) */
-    .translation-strip {
-      max-width: 1320px; margin: 14px auto 0; padding: 0 24px;
+    /* Admin Slayt Yükleme Şeridi (sadece admin girişinde) */
+    .admin-slide-dock {
+      display: none; margin-top: 12px; padding: 14px 18px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      font-family: system-ui, sans-serif; font-size: 12px;
     }
-    .translation-card {
-      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold);
-      border-radius: 12px; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    body.is-admin .admin-slide-dock { display: block; }
+    .dock-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px;
     }
-    .translation-card strong { font-size: 15px; letter-spacing: .04em; }
-    .translation-card span { color: var(--muted); font-size: 14px; }
-    body.hide-strip .translation-strip { display: none; }
+    .dock-card {
+      border: 1px dashed rgba(33,22,17,.25); border-radius: 10px; padding: 10px;
+      background: var(--bg); display: flex; flex-direction: column; gap: 8px;
+    }
+    .dock-card img { width: 100%; height: 74px; object-fit: cover; border-radius: 6px; background: #170f0b; }
+    .dock-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dock-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .dock-btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
 
     /* Bölümler */
-    .section { max-width: 1320px; margin: 0 auto; padding: 56px 24px; }
+    .section { max-width: 1320px; margin: 0 auto; padding: 54px 24px; }
     .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-      margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
     }
     .sec-head .kicker {
       font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .2em;
@@ -178,7 +197,7 @@
     .card h3 { font-size: 21px; font-weight: 400; margin-bottom: 6px; }
     .card p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
-    /* Giriş modalı */
+    /* Giriş Modalı */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.65);
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -192,8 +211,8 @@
 
     @media (max-width: 900px) {
       .nav-wrap { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 10px; }
-      .menu-row { order: 3; width: 100%; justify-content: center; gap: 14px; font-size: 10px; overflow-x: auto; }
-      .hero-shell, .translation-strip, .section { padding-left: 14px; padding-right: 14px; }
+      .menu-row { order: 3; width: 100%; justify-content: center; gap: 14px; font-size: 10px; }
+      .hero-shell, .section { padding-left: 14px; padding-right: 14px; }
       .slide img { aspect-ratio: 16 / 10; }
     }
   </style>
@@ -203,15 +222,16 @@
     <div class="admin-bar-inner">
       <div class="admin-controls">
         <label style="display:flex;align-items:center;gap:6px;">
-          Logo: <strong id="logoSizeLabel">58px</strong>
-          <input id="logoSizeRange" type="range" min="40" max="64" value="58" />
+          Logo: <strong id="logoSizeLabel">56px</strong>
+          <input id="logoSizeRange" type="range" min="38" max="60" value="56" />
         </label>
-        <select id="stripModeSelect" title="Dil Bandı">
-          <option value="show">Dil Bandı: Açık</option>
-          <option value="hide">Dil Bandı: Gizli</option>
-        </select>
         <button id="addSlideBtn" class="primary" type="button">+ Slayt Ekle</button>
-        <button id="resetMediaBtn" type="button">Varsayılana Dön</button>
+        <input id="btnTextTr" type="text" placeholder="Buton TR (ör. İncele)" style="width:130px;" />
+        <input id="btnTextEn" type="text" placeholder="Buton EN (ör. Explore)" style="width:130px;" />
+        <input id="btnUrl" type="text" placeholder="Link (ör. #products)" style="width:155px;" />
+        <button id="saveHotspotBtn" class="primary" type="button">Butonu Kaydet</button>
+        <button id="removeHotspotBtn" type="button">Butonu Kaldır</button>
+        <button id="resetMediaBtn" type="button">Sıfırla</button>
         <button id="logoutBtn" type="button">Çıkış</button>
       </div>
       <span id="adminStatus">Hazır</span>
@@ -242,50 +262,28 @@
   </header>
 
   <section id="top" class="hero-shell">
-    <div class="hero-frame">
+    <div id="heroFrame" class="hero-frame">
       <div id="slidesContainer"></div>
-      <div class="hero-controls">
-        <div class="ctrl-group">
-          <button id="prevSlide" class="ctrl-btn" type="button" aria-label="Önceki">&lsaquo;</button>
-          <button id="nextSlide" class="ctrl-btn" type="button" aria-label="Sonraki">&rsaquo;</button>
-          <span id="slideCounter">01 / 03</span>
-        </div>
-        <div id="dotsContainer" class="dots"></div>
-        <div class="ctrl-group">
-          <div class="slide-actions-admin">
-            <label class="btn primary" style="padding:6px 12px;font-size:12px;">
-              Bu Slaytı Değiştir
-              <input id="replaceSlideInput" type="file" accept="image/*" hidden />
-            </label>
-            <button id="deleteSlideBtn" class="btn" style="padding:6px 12px;font-size:12px;" type="button">Sil</button>
-          </div>
-        </div>
-      </div>
+      <div id="dotsContainer" class="dots"></div>
+    </div>
+
+    <!-- Sadece Admin modunda görünen TR / EN slayt yükleme kutuları -->
+    <div class="admin-slide-dock">
+      <strong>Aktif Slayt Görselleri (Dil Bazlı)</strong>
+      <div id="slideDockGrid" class="dock-grid"></div>
     </div>
   </section>
 
-  <div class="translation-strip">
-    <div class="translation-card">
-      <div>
-        <strong id="stripTitle">Kedi Bakımında ≥ %99 Saflık Standardı</strong><br />
-        <span id="stripSub">Görsellerin üzerindeki İngilizce metinler gömülüdür; seçili dile göre özet ve ürün bilgileri burada güncellenir.</span>
-      </div>
-      <div id="stripTag" class="badge" style="margin:0;">NON-MEDICINAL SUPPLEMENT</div>
-    </div>
-  </div>
-
   <section id="products" class="section">
     <div class="sec-head">
-      <div>
-        <div class="kicker" data-i18n="kickerProducts">FORMÜLASYONLAR</div>
-        <h2 data-i18n="navProducts">ÜRÜNLER</h2>
-      </div>
+      <div class="kicker" data-i18n="kickerProducts">FORMÜLASYONLAR</div>
+      <h2 data-i18n="navProducts">ÜRÜNLER</h2>
     </div>
     <div class="grid-2">
       <article class="card">
         <div class="img-slot">
           <img id="prod1Img" src="slide1.jpg" alt="45 Tablets" />
-          <label class="edit-overlay" for="fileProd1">Ürün 1 Görseli Seç</label>
+          <label class="edit-overlay" for="fileProd1">Ürün 1 Görseli</label>
           <input id="fileProd1" type="file" accept="image/*" hidden />
         </div>
         <span class="badge">45 TABLETS · 35 MG</span>
@@ -295,7 +293,7 @@
       <article class="card">
         <div class="img-slot">
           <img id="prod2Img" src="slide2.jpg" alt="6 ml Vial" />
-          <label class="edit-overlay" for="fileProd2">Ürün 2 Görseli Seç</label>
+          <label class="edit-overlay" for="fileProd2">Ürün 2 Görseli</label>
           <input id="fileProd2" type="file" accept="image/*" hidden />
         </div>
         <span class="badge">6 ML · 20 MG VIAL</span>
@@ -307,10 +305,8 @@
 
   <section id="quality" class="section">
     <div class="sec-head">
-      <div>
-        <div class="kicker" data-i18n="kickerQuality">STANDARTLAR</div>
-        <h2 data-i18n="navQuality">KALİTE</h2>
-      </div>
+      <div class="kicker" data-i18n="kickerQuality">STANDARTLAR</div>
+      <h2 data-i18n="navQuality">KALİTE</h2>
     </div>
     <div class="grid-3">
       <div class="card"><h3>≥ %99 Saflık</h3><p data-i18n="q1">Her üretim partisinde saflık ve tutarlılık doğrulaması.</p></div>
@@ -321,10 +317,8 @@
 
   <section id="research" class="section">
     <div class="sec-head">
-      <div>
-        <div class="kicker" data-i18n="kickerResearch">BİLİMSEL YAKLAŞIM</div>
-        <h2 data-i18n="navResearch">ARAŞTIRMA</h2>
-      </div>
+      <div class="kicker" data-i18n="kickerResearch">BİLİMSEL YAKLAŞIM</div>
+      <h2 data-i18n="navResearch">ARAŞTIRMA</h2>
     </div>
     <div class="card">
       <p data-i18n="rDesc">Formülasyon kararları biyoyararlanım, stabilite ve raf ömrü kriterlerine göre değerlendirilir.</p>
@@ -359,9 +353,6 @@
       tr: {
         navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM",
         kickerProducts:"FORMÜLASYONLAR", kickerQuality:"STANDARTLAR", kickerResearch:"BİLİMSEL YAKLAŞIM",
-        stripTitle:"Kedi Bakımında ≥ %99 Saflık Standardı",
-        stripSub:"Görsellerin üzerindeki İngilizce metinler gömülüdür; seçili dile göre özet ve ürün bilgileri burada güncellenir.",
-        stripTag:"TIBBİ ÜRÜN DEĞİLDİR",
         p1Desc:"Günlük kedi bakım rutini için ≥ %99 saflıkta, tıbbi ürün olmayan veteriner takviyesi.",
         p2Desc:"Hassas dozajlama için tasarlanmış sıvı veteriner destek formu.",
         q1:"Her üretim partisinde saflık ve tutarlılık doğrulaması.",
@@ -372,9 +363,6 @@
       en: {
         navProducts:"PRODUCTS", navQuality:"QUALITY", navHome:"HOME", navResearch:"RESEARCH", navContact:"CONTACT",
         kickerProducts:"FORMULATIONS", kickerQuality:"STANDARDS", kickerResearch:"SCIENTIFIC APPROACH",
-        stripTitle:"≥ 99% Purity Standard in Feline Care",
-        stripSub:"Embedded text inside uploaded slides cannot be translated; localized summary and product notes update here.",
-        stripTag:"NON-MEDICINAL SUPPLEMENT",
         p1Desc:"Non-medicinal veterinary supplement formulated at ≥ 99% purity for daily feline routines.",
         p2Desc:"Precision liquid support format crafted for consistent care.",
         q1:"Purity and consistency verification across every production batch.",
@@ -384,19 +372,24 @@
       }
     };
 
-    const DB_NAME = "lotus_media_db_v5";
+    const DB_NAME = "lotus_media_db_v6";
     const DB_STORE = "kv";
     const AUTH_KEY = "lotus_auth_v1";
+
     const defaults = {
       logo: "logo.PNG",
       product1: "slide1.jpg",
       product2: "slide2.jpg",
-      slides: ["slide1.jpg", "slide2.jpg", "slide3.jpg"],
-      logoHeight: 58,
-      stripMode: "show",
-      lang: "tr"
+      logoHeight: 56,
+      lang: "tr",
+      slides: [
+        { tr: "slide1.jpg", en: "slide1.jpg", button: null },
+        { tr: "slide2.jpg", en: "slide2.jpg", button: null },
+        { tr: "slide3.jpg", en: "slide3.jpg", button: null }
+      ]
     };
-    let state = { ...defaults, slides: [...defaults.slides] };
+
+    let state = structuredClone(defaults);
     let currentSlide = 0;
 
     function openDB() {
@@ -440,60 +433,188 @@
       reader.readAsDataURL(file);
     }
 
+    function isAdmin() { return sessionStorage.getItem(AUTH_KEY) === "1"; }
+
     function setLang(lang) {
       state.lang = lang;
       const d = I18N[lang] || I18N.tr;
       document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
-      document.getElementById("stripTitle").textContent = d.stripTitle;
-      document.getElementById("stripSub").textContent = d.stripSub;
-      document.getElementById("stripTag").textContent = d.stripTag;
       document.getElementById("btnEn").classList.toggle("active", lang === "en");
       document.getElementById("btnTr").classList.toggle("active", lang === "tr");
+      renderSlides();
+    }
+
+    function syncHotspotInputs() {
+      const s = state.slides[currentSlide];
+      const b = s?.button;
+      document.getElementById("btnTextTr").value = b?.textTr || "";
+      document.getElementById("btnTextEn").value = b?.textEn || "";
+      document.getElementById("btnUrl").value = b?.url || "";
+    }
+
+    function attachDrag(el, slideObj) {
+      let dragging = false;
+      const frame = document.getElementById("heroFrame");
+
+      el.addEventListener("pointerdown", (e) => {
+        if (!isAdmin()) return;
+        dragging = true;
+        e.preventDefault();
+        e.stopPropagation();
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging || !isAdmin()) return;
+        const rect = frame.getBoundingClientRect();
+        const x = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+        el.style.left = x + "%";
+        el.style.top = y + "%";
+        slideObj.button.x = Number(x.toFixed(1));
+        slideObj.button.y = Number(y.toFixed(1));
+      });
+
+      const endDrag = async () => {
+        if (!dragging) return;
+        dragging = false;
+        await dbSet("state", state);
+        document.getElementById("adminStatus").textContent = "Buton konumu kaydedildi.";
+      };
+      el.addEventListener("pointerup", endDrag);
+      el.addEventListener("pointercancel", endDrag);
     }
 
     function renderSlides() {
       const wrap = document.getElementById("slidesContainer");
       const dots = document.getElementById("dotsContainer");
       wrap.innerHTML = ""; dots.innerHTML = "";
+
       if (currentSlide >= state.slides.length) currentSlide = 0;
       if (currentSlide < 0) currentSlide = state.slides.length - 1;
 
-      state.slides.forEach((src, i) => {
+      state.slides.forEach((s, i) => {
         const div = document.createElement("div");
         div.className = "slide" + (i === currentSlide ? " active" : "");
+
         const img = document.createElement("img");
-        img.src = src; img.alt = "LOTUS Slide " + (i + 1);
+        img.src = (state.lang === "en" ? (s.en || s.tr) : (s.tr || s.en));
+        img.alt = "LOTUS Slide " + (i + 1);
         div.appendChild(img);
+
+        if (s.button && (s.button.textTr || s.button.textEn)) {
+          const a = document.createElement("a");
+          a.className = "hotspot-btn";
+          a.href = s.button.url || "#products";
+          a.textContent = state.lang === "en" ? (s.button.textEn || s.button.textTr) : (s.button.textTr || s.button.textEn);
+          a.style.left = (s.button.x ?? 50) + "%";
+          a.style.top = (s.button.y ?? 75) + "%";
+          a.addEventListener("click", (e) => { if (isAdmin()) e.preventDefault(); });
+          attachDrag(a, s);
+          div.appendChild(a);
+        }
+
         wrap.appendChild(div);
 
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "dot" + (i === currentSlide ? " active" : "");
-        dot.onclick = () => { currentSlide = i; renderSlides(); };
+        dot.onclick = () => { currentSlide = i; renderSlides(); renderSlideDock(); syncHotspotInputs(); };
         dots.appendChild(dot);
       });
-      document.getElementById("slideCounter").textContent =
-        String(currentSlide + 1).padStart(2, "0") + " / " + String(state.slides.length).padStart(2, "0");
-      document.getElementById("deleteSlideBtn").disabled = state.slides.length <= 1;
     }
+
+    function renderSlideDock() {
+      const grid = document.getElementById("slideDockGrid");
+      grid.innerHTML = "";
+      state.slides.forEach((s, i) => {
+        const card = document.createElement("div");
+        card.className = "dock-card";
+        card.style.borderColor = i === currentSlide ? "var(--crimson)" : "rgba(33,22,17,.25)";
+
+        const title = document.createElement("strong");
+        title.textContent = `Slayt ${i + 1}` + (i === currentSlide ? " (Aktif)" : "");
+        card.appendChild(title);
+
+        const img = document.createElement("img");
+        img.src = state.lang === "en" ? (s.en || s.tr) : (s.tr || s.en);
+        card.appendChild(img);
+
+        const btns = document.createElement("div");
+        btns.className = "dock-btns";
+
+        const pickLang = (langKey, label) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "dock-btn"; b.textContent = label;
+          b.onclick = () => {
+            const picker = document.createElement("input");
+            picker.type = "file"; picker.accept = "image/*";
+            picker.onchange = () => {
+              const f = picker.files?.[0]; if (!f) return;
+              compressImage(f, 1440, async (d) => {
+                s[langKey] = d;
+                currentSlide = i;
+                await dbSet("state", state);
+                renderSlides(); renderSlideDock();
+                document.getElementById("adminStatus").textContent = `Slayt ${i + 1} (${label}) güncellendi.`;
+              });
+            };
+            picker.click();
+          };
+          return b;
+        };
+
+        btns.appendChild(pickLang("tr", "TR Görsel"));
+        btns.appendChild(pickLang("en", "EN Görsel"));
+
+        if (state.slides.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button"; del.className = "dock-btn"; del.textContent = "Sil";
+          del.onclick = async () => {
+            state.slides.splice(i, 1);
+            await dbSet("state", state);
+            renderSlides(); renderSlideDock(); syncHotspotInputs();
+          };
+          btns.appendChild(del);
+        }
+
+        card.appendChild(btns);
+        grid.appendChild(card);
+      });
+    }
+
+    // Parmakla / fareyle kaydırma (swipe)
+    const heroFrame = document.getElementById("heroFrame");
+    let startX = 0, startY = 0, tracking = false;
+    heroFrame.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".hotspot-btn") || e.target.closest(".dot")) return;
+      tracking = true; startX = e.clientX; startY = e.clientY;
+    });
+    heroFrame.addEventListener("pointerup", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        currentSlide += dx < 0 ? 1 : -1;
+        renderSlides(); renderSlideDock(); syncHotspotInputs();
+      }
+    });
 
     function applyAll() {
       document.documentElement.style.setProperty("--logo-h", state.logoHeight + "px");
       document.getElementById("logoSizeRange").value = state.logoHeight;
       document.getElementById("logoSizeLabel").textContent = state.logoHeight + "px";
-      document.body.classList.toggle("hide-strip", state.stripMode === "hide");
-      document.getElementById("stripModeSelect").value = state.stripMode;
       document.getElementById("siteLogo").src = state.logo;
       document.getElementById("prod1Img").src = state.product1;
       document.getElementById("prod2Img").src = state.product2;
       setLang(state.lang || "tr");
-      renderSlides();
+      renderSlideDock();
+      syncHotspotInputs();
     }
 
-    document.getElementById("prevSlide").onclick = () => { currentSlide--; renderSlides(); };
-    document.getElementById("nextSlide").onclick = () => { currentSlide++; renderSlides(); };
-    document.getElementById("btnEn").onclick = async () => { setLang("en"); await dbSet("state", state); };
-    document.getElementById("btnTr").onclick = async () => { setLang("tr"); await dbSet("state", state); };
+    document.getElementById("btnEn").onclick = async () => { setLang("en"); renderSlideDock(); await dbSet("state", state); };
+    document.getElementById("btnTr").onclick = async () => { setLang("tr"); renderSlideDock(); await dbSet("state", state); };
 
     document.getElementById("fileLogo").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -501,49 +622,55 @@
     };
     document.getElementById("fileProd1").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      compressImage(f, 900, async (d) => { state.product1 = d; await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Ürün 1 güncellendi."; });
+      compressImage(f, 900, async (d) => { state.product1 = d; await dbSet("state", state); applyAll(); });
     };
     document.getElementById("fileProd2").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      compressImage(f, 900, async (d) => { state.product2 = d; await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Ürün 2 güncellendi."; });
+      compressImage(f, 900, async (d) => { state.product2 = d; await dbSet("state", state); applyAll(); });
     };
-    document.getElementById("replaceSlideInput").onchange = (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      compressImage(f, 1400, async (d) => { state.slides[currentSlide] = d; await dbSet("state", state); renderSlides(); document.getElementById("adminStatus").textContent = `Slayt ${currentSlide + 1} değiştirildi.`; });
+
+    document.getElementById("addSlideBtn").onclick = () => {
+      state.slides.push({ tr: "slide1.jpg", en: "slide1.jpg", button: null });
+      currentSlide = state.slides.length - 1;
+      dbSet("state", state);
+      renderSlides(); renderSlideDock(); syncHotspotInputs();
+      document.getElementById("adminStatus").textContent = `Yeni slayt eklendi (Toplam: ${state.slides.length}).`;
     };
-    document.getElementById("deleteSlideBtn").onclick = async () => {
-      if (state.slides.length <= 1) return;
-      state.slides.splice(currentSlide, 1);
+
+    document.getElementById("saveHotspotBtn").onclick = async () => {
+      const s = state.slides[currentSlide];
+      const textTr = document.getElementById("btnTextTr").value.trim();
+      const textEn = document.getElementById("btnTextEn").value.trim();
+      const url = document.getElementById("btnUrl").value.trim() || "#products";
+      if (!textTr && !textEn) return;
+      const prev = s.button || { x: 50, y: 78 };
+      s.button = { textTr, textEn, url, x: prev.x, y: prev.y };
       await dbSet("state", state);
       renderSlides();
-      document.getElementById("adminStatus").textContent = "Slayt silindi.";
+      document.getElementById("adminStatus").textContent = "Bağlantı butonu kaydedildi — parmağınızla sürükleyebilirsiniz.";
     };
-    document.getElementById("addSlideBtn").onclick = () => {
-      const p = document.createElement("input"); p.type = "file"; p.accept = "image/*";
-      p.onchange = () => {
-        const f = p.files?.[0]; if (!f) return;
-        compressImage(f, 1400, async (d) => {
-          state.slides.push(d); currentSlide = state.slides.length - 1;
-          await dbSet("state", state); renderSlides();
-          document.getElementById("adminStatus").textContent = `Slayt eklendi (${state.slides.length}).`;
-        });
-      };
-      p.click();
+
+    document.getElementById("removeHotspotBtn").onclick = async () => {
+      state.slides[currentSlide].button = null;
+      await dbSet("state", state);
+      syncHotspotInputs();
+      renderSlides();
+      document.getElementById("adminStatus").textContent = "Buton kaldırıldı.";
     };
+
     document.getElementById("logoSizeRange").oninput = async (e) => {
       state.logoHeight = Number(e.target.value); applyAll(); await dbSet("state", state);
     };
-    document.getElementById("stripModeSelect").onchange = async (e) => {
-      state.stripMode = e.target.value; applyAll(); await dbSet("state", state);
-    };
+
     document.getElementById("resetMediaBtn").onclick = async () => {
-      state = { ...defaults, slides: [...defaults.slides] }; currentSlide = 0;
-      await dbSet("state", state); applyAll(); document.getElementById("adminStatus").textContent = "Varsayılana dönüldü.";
+      state = structuredClone(defaults); currentSlide = 0;
+      await dbSet("state", state); applyAll();
+      document.getElementById("adminStatus").textContent = "Varsayılana dönüldü.";
     };
 
     const loginModal = document.getElementById("loginModal");
-    function syncAdminUI() { document.body.classList.toggle("is-admin", sessionStorage.getItem(AUTH_KEY) === "1"); }
-    function openEntry() { if (sessionStorage.getItem(AUTH_KEY) === "1") syncAdminUI(); else loginModal.classList.add("open"); }
+    function syncAdminUI() { document.body.classList.toggle("is-admin", isAdmin()); renderSlides(); renderSlideDock(); }
+    function openEntry() { if (isAdmin()) syncAdminUI(); else loginModal.classList.add("open"); }
     if (location.hash === "#admin") openEntry();
     window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
     document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
@@ -558,8 +685,11 @@
 
     (async () => {
       const saved = await dbGet("state");
-      if (saved) state = { ...defaults, ...saved, slides: Array.isArray(saved.slides) && saved.slides.length ? saved.slides : [...defaults.slides] };
-      syncAdminUI(); applyAll();
+      if (saved && Array.isArray(saved.slides) && saved.slides.length) {
+        state = { ...structuredClone(defaults), ...saved };
+      }
+      syncAdminUI();
+      applyAll();
     })();
   </script>
 </body>

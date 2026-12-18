@@ -11,55 +11,103 @@
       --espresso: #1c120d;
       --gold: #c8a25a;
       --crimson: #7d1d24;
-      --logo-scale: 1.5;
+      --logo-h: 82px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--ink); }
 
-    /* İnce ve sabit üst bar (logo büyüse de şişmez) */
+    /* Üst bar: Logo solda, menü ortada, EN/TR sağda */
     header {
       position: sticky; top: 0; z-index: 40;
       background: #f6f1ea;
       border-bottom: 1px solid rgba(36,25,20,.12);
-      padding: 8px 20px;
+      padding: 8px 24px;
     }
     .nav-wrap {
-      max-width: 1240px; margin: 0 auto;
-      height: 58px;
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      min-height: 68px;
     }
-    .brand-link {
-      grid-column: 2; display: inline-flex; align-items: center; justify-content: center;
-      height: 58px; overflow: visible; text-decoration: none;
+    .brand-slot {
+      position: relative;
+      display: inline-flex; align-items: center; flex-shrink: 0;
+      border-radius: 10px;
     }
-    .brand-link img {
-      height: 54px; width: auto; max-width: 280px; object-fit: contain; display: block;
-      transform: scale(var(--logo-scale)); transform-origin: center center;
+    .brand-slot img {
+      height: var(--logo-h);
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+      display: block;
     }
-    .nav-right { grid-column: 3; display: flex; justify-content: flex-end; align-items: center; }
-    .lang-switch {
-      display: inline-flex; border: 1px solid rgba(36,25,20,.25); border-radius: 999px; overflow: hidden;
-      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
-    }
-    .lang-switch button { border: 0; background: transparent; padding: 5px 11px; cursor: pointer; color: var(--ink); }
-    .lang-switch button.active { background: var(--crimson); color: #fff; }
     .menu-row {
-      max-width: 1240px; margin: 4px auto 0;
-      display: flex; justify-content: center; gap: 26px; flex-wrap: wrap;
-      font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap;
+      font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
     }
-    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 3px; }
+    .menu-row a { color: var(--ink); text-decoration: none; padding-bottom: 3px; white-space: nowrap; }
     .menu-row a.active { border-bottom: 2px solid var(--gold); font-weight: 700; }
 
-    /* Yazısız, sadece görsel slayt alanı */
+    .lang-switch {
+      display: inline-flex; border: 1px solid rgba(36,25,20,.25); border-radius: 999px; overflow: hidden; flex-shrink: 0;
+      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700;
+    }
+    .lang-switch button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+    .lang-switch button.active { background: var(--crimson); color: #fff; }
+
+    /* Sadece admin girişi sonrası görünen ince üst şerit */
+    .admin-bar {
+      display: none;
+      background: #241914; color: #fff;
+      padding: 10px 24px;
+      font-family: system-ui, sans-serif; font-size: 13px;
+    }
+    body.is-admin .admin-bar { display: block; }
+    .admin-bar-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .admin-bar .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-bar button {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.1); color: #fff; font-size: 12px; cursor: pointer;
+    }
+    .admin-bar button.primary { background: var(--crimson); border-color: var(--crimson); font-weight: 600; }
+    .admin-status { color: #f3e5c8; font-size: 12px; }
+
+    /* Admin modunda kutuların üstünde doğrudan tıklama/yükleme etiketi */
+    .edit-overlay {
+      display: none;
+      position: absolute; inset: 0;
+      background: rgba(28,18,13,.45);
+      border: 2px dashed var(--gold);
+      color: #fff;
+      font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      align-items: center; justify-content: center; text-align: center;
+      cursor: pointer; border-radius: inherit; z-index: 6; padding: 6px;
+    }
+    body.is-admin .edit-overlay { display: flex; }
+    .edit-overlay.hero-btn {
+      inset: auto 18px 18px auto;
+      background: rgba(125,29,36,.92);
+      border: 1px solid rgba(255,255,255,.45);
+      padding: 10px 16px; border-radius: 999px;
+    }
+    .del-slide-inline {
+      display: none;
+      position: absolute; top: 18px; right: 18px; z-index: 7;
+      padding: 8px 14px; border-radius: 999px; border: 0;
+      background: #9e1b24; color: #fff; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    body.is-admin .del-slide-inline { display: inline-block; }
+
+    /* Slayt alanı (yazısız, sadece görsel) */
     .hero {
       position: relative; width: 100%;
       background: var(--espresso);
       overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 420px;
+      min-height: 360px;
     }
-    .slide { display: none; width: 100%; }
+    .slide { display: none; position: relative; width: 100%; }
     .slide.active { display: block; }
     .slide img {
       width: 100%;
@@ -85,64 +133,73 @@
     .dot.active { width: 24px; background: var(--gold); }
 
     /* Alt bölümler */
-    .section { max-width: 1200px; margin: 0 auto; padding: 52px 24px; }
+    .section { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .card { background: #fff; border: 1px solid rgba(36,25,20,.12); border-radius: 14px; padding: 20px; }
-    .card img { width: 100%; height: 240px; object-fit: contain; background: #f6f1ea; border-radius: 10px; margin-bottom: 14px; }
+    .img-slot {
+      position: relative; width: 100%; height: 240px;
+      background: #f6f1ea; border-radius: 10px; margin-bottom: 14px; overflow: hidden;
+    }
+    .img-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    /* Modallar */
+    /* Sadece giriş ekranı modalı */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.68);
+      position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.65);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 820px; max-height: 90vh; overflow: auto; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; }
-    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0; }
-    .drop-box {
-      position: relative; border: 1.5px dashed rgba(36,25,20,.3); border-radius: 12px; padding: 12px; text-align: center;
-      font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; background: #faf7f2;
-    }
-    .drop-box img { width: 100%; height: 90px; object-fit: contain; margin-top: 8px; border-radius: 6px; background: #fff; }
-    .del-slide {
-      position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 999px;
-      border: 0; background: #9e1b24; color: #fff; font-size: 14px; line-height: 24px; cursor: pointer;
-    }
+    .modal { width: 100%; max-width: 390px; background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; }
+    .modal h2 { margin-bottom: 12px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    input[type="text"], input[type="password"] { padding: 10px 12px; border: 1px solid rgba(36,25,20,.25); border-radius: 8px; font-size: 14px; }
+    input[type="text"], input[type="password"] { padding: 10px 12px; border: 1px solid rgba(36,25,20,.25); border-radius: 8px; font-size: 14px; width: 100%; }
     .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(36,25,20,.2); background: #fff; color: var(--ink); font-family: system-ui, sans-serif; font-size: 13px; cursor: pointer; }
     .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
-    .status-msg { font-family: system-ui, sans-serif; font-size: 13px; margin-top: 10px; color: var(--crimson); min-height: 18px; }
-    .subhead { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-top: 18px; color: #5c4b40; }
 
-    @media (max-width: 720px) {
-      .nav-wrap { height: 50px; }
-      .brand-link { height: 50px; }
-      .brand-link img { height: 46px; }
-      .menu-row { gap: 14px; font-size: 10px; }
-      .hero { min-height: 220px; }
+    @media (max-width: 860px) {
+      .nav-wrap { flex-wrap: wrap; justify-content: space-between; }
+      .menu-row { order: 3; width: 100%; gap: 14px; font-size: 11px; padding-top: 4px; }
+      .brand-slot img { height: calc(var(--logo-h) * 0.78); }
     }
   </style>
 </head>
 <body>
+  <!-- Gizli admin girişi sonrası açılan üst kontrol şeridi -->
+  <div class="admin-bar">
+    <div class="admin-bar-inner">
+      <div class="controls">
+        <label style="display:flex;align-items:center;gap:8px;">
+          Logo: <strong id="logoSizeLabel">82px</strong>
+          <input id="logoSizeRange" type="range" min="48" max="150" value="82" />
+        </label>
+        <button id="addSlideBtn" class="primary" type="button">+ Yeni Slayt Ekle</button>
+        <button id="resetMediaBtn" type="button">Varsayılana Dön</button>
+        <button id="logoutBtn" type="button">Çıkış</button>
+      </div>
+      <span id="adminStatus" class="admin-status">Düzenleme açık — görsellerin üstüne dokunarak değiştirin</span>
+    </div>
+  </div>
+
   <header>
     <div class="nav-wrap">
-      <a class="brand-link" href="#top">
+      <div class="brand-slot">
         <img id="siteLogo" src="logo.PNG" alt="LOTUS" />
-      </a>
-      <div class="nav-right">
-        <div class="lang-switch">
-          <button id="btnEn" class="active" type="button">EN</button>
-          <button id="btnTr" type="button">TR</button>
-        </div>
+        <label class="edit-overlay" for="fileLogo">Logo Seç</label>
+        <input id="fileLogo" type="file" accept="image/*" hidden />
+      </div>
+
+      <nav class="menu-row">
+        <a href="#products" data-i18n="navProducts">PRODUCTS</a>
+        <a href="#quality" data-i18n="navQuality">QUALITY</a>
+        <a class="active" href="#top" data-i18n="navHome">HOME</a>
+        <a href="#research" data-i18n="navResearch">RESEARCH</a>
+        <a href="#contact" data-i18n="navContact">CONTACT</a>
+      </nav>
+
+      <div class="lang-switch">
+        <button id="btnEn" class="active" type="button">EN</button>
+        <button id="btnTr" type="button">TR</button>
       </div>
     </div>
-    <nav class="menu-row">
-      <a href="#products" data-i18n="navProducts">PRODUCTS</a>
-      <a href="#quality" data-i18n="navQuality">QUALITY</a>
-      <a class="active" href="#top" data-i18n="navHome">HOME</a>
-      <a href="#research" data-i18n="navResearch">RESEARCH</a>
-      <a href="#contact" data-i18n="navContact">CONTACT</a>
-    </nav>
   </header>
 
   <section id="top" class="hero">
@@ -155,12 +212,20 @@
   <section id="products" class="section">
     <div class="grid-2">
       <div class="card">
-        <img id="prod1Img" src="slide1.jpg" alt="45 Tablets" />
+        <div class="img-slot">
+          <img id="prod1Img" src="slide1.jpg" alt="45 Tablets" />
+          <label class="edit-overlay" for="fileProd1">Ürün 1 Görseli Seç</label>
+          <input id="fileProd1" type="file" accept="image/*" hidden />
+        </div>
         <h3>LOTUS 45 Tablets</h3>
         <p data-i18n="p1Desc">35 mg per tablet &middot; Non-medicinal feline wellness supplement.</p>
       </div>
       <div class="card">
-        <img id="prod2Img" src="slide2.jpg" alt="6 ml Vial" />
+        <div class="img-slot">
+          <img id="prod2Img" src="slide2.jpg" alt="6 ml Vial" />
+          <label class="edit-overlay" for="fileProd2">Ürün 2 Görseli Seç</label>
+          <input id="fileProd2" type="file" accept="image/*" hidden />
+        </div>
         <h3>LOTUS 6 ml / 20 mg Vial</h3>
         <p data-i18n="p2Desc">Precision liquid format for daily veterinary support routines.</p>
       </div>
@@ -171,52 +236,19 @@
   <section id="research" class="section"><div class="card"><h2 data-i18n="navResearch">RESEARCH</h2><p style="margin-top:8px;" data-i18n="rDesc">Formulated with &ge; 99% purity for feline wellness as a non-medicinal veterinary supplement.</p></div></section>
   <footer id="contact" class="section"><div class="card"><h2 data-i18n="navContact">CONTACT</h2><p style="margin-top:8px;">lotus.dw2yh6grd5.workers.dev</p></div></footer>
 
-  <!-- Giriş -->
+  <!-- Giriş modalı -->
   <div id="loginModal" class="modal-backdrop">
-    <div class="modal" style="max-width:400px;">
+    <div class="modal">
       <h2>Giriş</h2>
       <div class="row">
-        <input id="loginUser" type="text" placeholder="Kullanıcı adı" style="width:100%;" />
-        <input id="loginPass" type="password" placeholder="Şifre" style="width:100%;" />
+        <input id="loginUser" type="text" placeholder="Kullanıcı adı" />
+        <input id="loginPass" type="password" placeholder="Şifre" />
       </div>
       <div class="row">
         <button id="loginSubmit" class="btn primary" type="button">Giriş Yap</button>
         <button id="loginClose" class="btn" type="button">Kapat</button>
       </div>
-      <p id="loginErr" class="status-msg"></p>
-    </div>
-  </div>
-
-  <!-- Yönetim Paneli -->
-  <div id="studioModal" class="modal-backdrop">
-    <div class="modal">
-      <h2>Görsel ve Logo Yönetimi</h2>
-      <div class="row">
-        <label for="logoScaleRange" style="font-family:system-ui,sans-serif;font-size:13px;">
-          Logo Büyütme: <strong id="logoScaleLabel">1.5x</strong>
-        </label>
-        <input id="logoScaleRange" type="range" min="0.8" max="2.6" step="0.05" value="1.5" style="flex:1;min-width:180px;" />
-      </div>
-
-      <div class="subhead">Logo ve Ürün Görselleri</div>
-      <div class="modal-grid">
-        <label class="drop-box">Logo<input id="inputLogo" type="file" accept="image/*" hidden /><img id="prevLogo" src="logo.PNG" alt="" /></label>
-        <label class="drop-box">Ürün 1<input id="inputProd1" type="file" accept="image/*" hidden /><img id="prevProd1" src="slide1.jpg" alt="" /></label>
-        <label class="drop-box">Ürün 2<input id="inputProd2" type="file" accept="image/*" hidden /><img id="prevProd2" src="slide2.jpg" alt="" /></label>
-      </div>
-
-      <div class="row" style="justify-content:space-between; margin-top:18px;">
-        <div class="subhead" style="margin:0;">Slayt Görselleri (Sınırsız)</div>
-        <button id="addSlideBtn" class="btn primary" type="button">+ Yeni Slayt Ekle</button>
-      </div>
-      <div id="slidesEditorGrid" class="modal-grid"></div>
-
-      <p id="studioMsg" class="status-msg"></p>
-      <div class="row">
-        <button id="resetMediaBtn" class="btn" type="button">Varsayılana Dön</button>
-        <button id="logoutBtn" class="btn" type="button">Çıkış Yap</button>
-        <button id="studioClose" class="btn primary" type="button">Kapat</button>
-      </div>
+      <p id="loginErr" style="color:#9e1b24;font-size:13px;margin-top:10px;"></p>
     </div>
   </div>
 
@@ -226,34 +258,70 @@
       tr: { navProducts:"ÜRÜNLER", navQuality:"KALİTE", navHome:"ANA SAYFA", navResearch:"ARAŞTIRMA", navContact:"İLETİŞİM", p1Desc:"Tablet başına 35 mg · Tıbbi ürün olmayan kedi destek takviyesi.", p2Desc:"Günlük veteriner destek rutinleri için hassas sıvı form.", qDesc:"Her üretim serisinde kayıtlı saflık kontrolleri ve temiz ambalaj.", rDesc:"Kedi sağlığı için ≥ %99 saflıkta formüle edilmiş, tıbbi ürün olmayan veteriner takviyesi." }
     };
 
-    const STORAGE_KEY = "lotus_media_v4";
+    const DB_NAME = "lotus_media_db";
+    const DB_STORE = "kv";
     const AUTH_KEY = "lotus_auth_v1";
+
     const defaults = {
       logo: "logo.PNG",
       product1: "slide1.jpg",
       product2: "slide2.jpg",
       slides: ["slide1.jpg", "slide2.jpg", "slide3.jpg"],
-      logoScale: 1.5
+      logoHeight: 82
     };
 
-    let state = (() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return { ...defaults, ...saved, slides: Array.isArray(saved.slides) && saved.slides.length ? saved.slides : [...defaults.slides] };
-      } catch {
-        return { ...defaults, slides: [...defaults.slides] };
-      }
-    })();
-
+    let state = { ...defaults, slides: [...defaults.slides] };
     let currentSlide = 0;
 
-    function saveState(msg) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        document.getElementById("studioMsg").textContent = msg || "Kaydedildi.";
-      } catch {
-        document.getElementById("studioMsg").textContent = "Tarayıcı hafızası doldu. Daha küçük görseller yükleyin.";
-      }
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGet(key) {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function dbSet(key, val) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(val, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function setStatus(msg) {
+      document.getElementById("adminStatus").textContent = msg;
+    }
+
+    function compressImage(file, maxSide, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const isPng = file.type === "image/png";
+          cb(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.84));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function renderSlides() {
@@ -268,10 +336,48 @@
       state.slides.forEach((src, i) => {
         const slide = document.createElement("div");
         slide.className = "slide" + (i === currentSlide ? " active" : "");
+
         const img = document.createElement("img");
         img.src = src;
         img.alt = "LOTUS Slayt " + (i + 1);
         slide.appendChild(img);
+
+        const editLbl = document.createElement("label");
+        editLbl.className = "edit-overlay hero-btn";
+        editLbl.textContent = `Slayt ${i + 1} Değiştir`;
+        const fileIn = document.createElement("input");
+        fileIn.type = "file";
+        fileIn.accept = "image/*";
+        fileIn.hidden = true;
+        fileIn.onchange = () => {
+          const f = fileIn.files && fileIn.files[0];
+          if (!f) return;
+          compressImage(f, 1400, async (dataUrl) => {
+            state.slides[i] = dataUrl;
+            await dbSet("state", state);
+            currentSlide = i;
+            renderSlides();
+            setStatus(`Slayt ${i + 1} kaydedildi (Toplam: ${state.slides.length}).`);
+          });
+        };
+        editLbl.appendChild(fileIn);
+        slide.appendChild(editLbl);
+
+        if (state.slides.length > 1) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-slide-inline";
+          del.textContent = `Slayt ${i + 1} Sil ×`;
+          del.onclick = async () => {
+            state.slides.splice(i, 1);
+            await dbSet("state", state);
+            if (currentSlide >= state.slides.length) currentSlide = state.slides.length - 1;
+            renderSlides();
+            setStatus(`Slayt silindi (Toplam: ${state.slides.length}).`);
+          };
+          slide.appendChild(del);
+        }
+
         container.appendChild(slide);
 
         const dot = document.createElement("button");
@@ -282,109 +388,48 @@
       });
     }
 
-    function renderSlidesEditor() {
-      const grid = document.getElementById("slidesEditorGrid");
-      grid.innerHTML = "";
-      state.slides.forEach((src, i) => {
-        const box = document.createElement("label");
-        box.className = "drop-box";
-        box.textContent = "Slayt " + (i + 1);
-
-        const input = document.createElement("input");
-        input.type = "file";
-        input.accept = "image/*";
-        input.hidden = true;
-        input.onchange = () => {
-          const file = input.files && input.files[0];
-          if (!file) return;
-          compressImage(file, 1280, (dataUrl) => {
-            state.slides[i] = dataUrl;
-            currentSlide = i;
-            applyAll();
-            saveState(`Slayt ${i + 1} güncellendi.`);
-          });
-        };
-
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "";
-
-        box.appendChild(input);
-        box.appendChild(img);
-
-        if (state.slides.length > 1) {
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "del-slide";
-          del.textContent = "×";
-          del.title = "Slaytı sil";
-          del.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            state.slides.splice(i, 1);
-            if (currentSlide >= state.slides.length) currentSlide = state.slides.length - 1;
-            applyAll();
-            saveState("Slayt silindi.");
-          };
-          box.appendChild(del);
-        }
-
-        grid.appendChild(box);
-      });
-    }
-
     function applyAll() {
-      document.documentElement.style.setProperty("--logo-scale", state.logoScale);
-      document.getElementById("logoScaleRange").value = state.logoScale;
-      document.getElementById("logoScaleLabel").textContent = Number(state.logoScale).toFixed(2) + "x";
-
+      document.documentElement.style.setProperty("--logo-h", state.logoHeight + "px");
+      document.getElementById("logoSizeRange").value = state.logoHeight;
+      document.getElementById("logoSizeLabel").textContent = state.logoHeight + "px";
       document.getElementById("siteLogo").src = state.logo;
-      document.getElementById("prevLogo").src = state.logo;
       document.getElementById("prod1Img").src = state.product1;
-      document.getElementById("prevProd1").src = state.product1;
       document.getElementById("prod2Img").src = state.product2;
-      document.getElementById("prevProd2").src = state.product2;
-
       renderSlides();
-      renderSlidesEditor();
-    }
-
-    function compressImage(file, maxSide, cb) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const isPng = file.type === "image/png";
-          cb(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.8));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     document.getElementById("prevSlide").onclick = () => { currentSlide--; renderSlides(); };
     document.getElementById("nextSlide").onclick = () => { currentSlide++; renderSlides(); };
 
-    document.getElementById("inputLogo").onchange = (e) => {
+    document.getElementById("fileLogo").onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      compressImage(f, 500, (d) => { state.logo = d; applyAll(); saveState("Logo güncellendi."); });
+      compressImage(f, 550, async (d) => {
+        state.logo = d;
+        await dbSet("state", state);
+        applyAll();
+        setStatus("Logo güncellendi.");
+      });
     };
-    document.getElementById("inputProd1").onchange = (e) => {
+    document.getElementById("fileProd1").onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      compressImage(f, 900, (d) => { state.product1 = d; applyAll(); saveState("Ürün 1 güncellendi."); });
+      compressImage(f, 900, async (d) => {
+        state.product1 = d;
+        await dbSet("state", state);
+        applyAll();
+        setStatus("Ürün 1 güncellendi.");
+      });
     };
-    document.getElementById("inputProd2").onchange = (e) => {
+    document.getElementById("fileProd2").onchange = (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      compressImage(f, 900, (d) => { state.product2 = d; applyAll(); saveState("Ürün 2 güncellendi."); });
+      compressImage(f, 900, async (d) => {
+        state.product2 = d;
+        await dbSet("state", state);
+        applyAll();
+        setStatus("Ürün 2 güncellendi.");
+      });
     };
 
     document.getElementById("addSlideBtn").onclick = () => {
@@ -394,28 +439,29 @@
       picker.onchange = () => {
         const f = picker.files && picker.files[0];
         if (!f) return;
-        compressImage(f, 1280, (d) => {
+        compressImage(f, 1400, async (d) => {
           state.slides.push(d);
+          await dbSet("state", state);
           currentSlide = state.slides.length - 1;
-          applyAll();
-          saveState(`Yeni slayt eklendi (Toplam: ${state.slides.length}).`);
+          renderSlides();
+          setStatus(`Yeni slayt eklendi (Toplam: ${state.slides.length}).`);
         });
       };
       picker.click();
     };
 
-    document.getElementById("logoScaleRange").oninput = (e) => {
-      state.logoScale = Number(e.target.value);
+    document.getElementById("logoSizeRange").oninput = async (e) => {
+      state.logoHeight = Number(e.target.value);
       applyAll();
-      saveState("Logo ölçeği güncellendi.");
+      await dbSet("state", state);
     };
 
-    document.getElementById("resetMediaBtn").onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
+    document.getElementById("resetMediaBtn").onclick = async () => {
       state = { ...defaults, slides: [...defaults.slides] };
+      await dbSet("state", state);
       currentSlide = 0;
       applyAll();
-      document.getElementById("studioMsg").textContent = "Varsayılana dönüldü.";
+      setStatus("Varsayılana dönüldü.");
     };
 
     function setLang(lang) {
@@ -427,30 +473,41 @@
     document.getElementById("btnEn").onclick = () => setLang("en");
     document.getElementById("btnTr").onclick = () => setLang("tr");
 
-    // Gizli Admin girişi (#admin)
+    // Admin giriş kontrolü (#admin)
     const loginModal = document.getElementById("loginModal");
-    const studioModal = document.getElementById("studioModal");
+    function syncAdminUI() {
+      const ok = sessionStorage.getItem(AUTH_KEY) === "1";
+      document.body.classList.toggle("is-admin", ok);
+    }
     function openEntry() {
-      if (sessionStorage.getItem(AUTH_KEY) === "1") studioModal.classList.add("open");
+      if (sessionStorage.getItem(AUTH_KEY) === "1") syncAdminUI();
       else loginModal.classList.add("open");
     }
     if (location.hash === "#admin") openEntry();
     window.addEventListener("hashchange", () => { if (location.hash === "#admin") openEntry(); });
+
     document.getElementById("loginClose").onclick = () => loginModal.classList.remove("open");
-    document.getElementById("studioClose").onclick = () => studioModal.classList.remove("open");
-    document.getElementById("logoutBtn").onclick = () => { sessionStorage.removeItem(AUTH_KEY); studioModal.classList.remove("open"); };
+    document.getElementById("logoutBtn").onclick = () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      syncAdminUI();
+    };
     document.getElementById("loginSubmit").onclick = () => {
       if (document.getElementById("loginUser").value.trim() === "admin" && document.getElementById("loginPass").value === "lotus2026") {
         sessionStorage.setItem(AUTH_KEY, "1");
         document.getElementById("loginErr").textContent = "";
         loginModal.classList.remove("open");
-        studioModal.classList.add("open");
+        syncAdminUI();
       } else {
         document.getElementById("loginErr").textContent = "Bilgiler hatalı.";
       }
     };
 
-    applyAll();
+    (async () => {
+      const saved = await dbGet("state");
+      if (saved) state = { ...defaults, ...saved, slides: Array.isArray(saved.slides) && saved.slides.length ? saved.slides : [...defaults.slides] };
+      syncAdminUI();
+      applyAll();
+    })();
   </script>
 </body>
 </html>
